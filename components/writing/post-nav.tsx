@@ -13,21 +13,21 @@ export function PostNav({
 }) {
   return (
     <nav
-      className="mt-16 border-t border-paper-edge pt-10"
+      className="mt-16 border-t border-line pt-10"
       aria-label="More writing"
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Link
           href="/writing"
-          className="text-sm text-terracotta transition-colors duration-200 hover:text-ink"
+          className="text-sm text-accent transition-colors duration-200 hover:text-ink"
         >
           all posts
         </Link>
-        <div className="flex gap-4 font-mono text-xs text-ink-faded">
+        <div className="flex gap-4 text-xs text-ink-faded">
           {previous ? (
             <Link
               href={`/writing/${previous.slug}`}
-              className="transition-colors duration-200 hover:text-terracotta"
+              className="transition-colors duration-200 hover:underline hover:decoration-signal hover:decoration-2 hover:underline-offset-4"
             >
               older
             </Link>
@@ -35,7 +35,7 @@ export function PostNav({
           {next ? (
             <Link
               href={`/writing/${next.slug}`}
-              className="transition-colors duration-200 hover:text-terracotta"
+              className="transition-colors duration-200 hover:underline hover:decoration-signal hover:decoration-2 hover:underline-offset-4"
             >
               newer
             </Link>
@@ -45,23 +45,23 @@ export function PostNav({
 
       {suggested.length > 0 ? (
         <div className="mt-8">
-          <h2 className="mb-4 font-display text-lg font-normal tracking-tight">
+          <h2 className="mb-4 font-display text-lg font-light tracking-tight">
             Keep reading
           </h2>
           <ul>
             {suggested.map((post) => (
               <li
                 key={post.slug}
-                className="border-t border-paper-edge first:border-t-0"
+                className="border-t border-line first:border-t-0"
               >
                 <Link
                   href={`/writing/${post.slug}`}
                   className="group block py-4"
                 >
-                  <span className="block text-sm text-ink transition-colors duration-200 group-hover:text-terracotta">
+                  <span className="block text-sm text-ink transition-colors duration-200 group-hover:underline group-hover:decoration-signal group-hover:decoration-2 group-hover:underline-offset-4">
                     {post.title}
                   </span>
-                  <span className="mt-1 block font-mono text-xs text-ink-faded">
+                  <span className="mt-1 block text-xs text-ink-faded">
                     {formatDateFull(post.date)}
                   </span>
                   <span className="mt-1.5 block text-sm leading-relaxed text-ink-faded">

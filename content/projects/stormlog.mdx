@@ -1,19 +1,58 @@
 ---
 slug: "stormlog"
 title: "Stormlog"
-subtitle: "GPU memory profiling for PyTorch & TensorFlow"
+subtitle: "Memory and performance profiling for ML training and inference"
+summary: "Shows what a model does to its hardware, from a training job creeping towards an out-of-memory crash to an inference server slowing under load, and keeps the evidence."
+field: "machine-learning"
 year: 2025
+version: "0.4.4"
 status: "active"
 role: "Co-maintainer"
 collaborators: ["Silas Asamoah", "Derrick Dwamena"]
-stack: ["Python", "PyTorch", "TensorFlow", "Textual", "GitHub Actions"]
+stack: ["Python", "PyTorch", "TensorFlow", "JAX", "MLX", "vLLM", "Textual"]
 links:
   github: "https://github.com/Silas-Asamoah/stormlog"
   pypi: "https://pypi.org/project/stormlog/"
-  site: "https://stormlog.dev"
-cover: "/images/projects/stormlog.png"
+  site: "https://www.stormlog.dev"
+cover: "/images/projects/stormlog-cover.webp"
 featured: true
 order: 1
 ---
 
-Stormlog is an open-source GPU memory profiler for PyTorch and TensorFlow. It hooks into framework-level memory allocators, samples at configurable intervals, and renders allocation traces in a Textual-based TUI with seven interactive tabs covering allocation timeline, peak usage, tensor-level breakdown, leak detection, and JSON export. Published on PyPI with eight automated releases via GitHub Actions and over 357 commits, co-maintained with Silas Asamoah and Derrick Dwamena.
+## The problem
+
+When a training run dies with an out-of-memory error, the moments that explain it are already gone. When an inference server slows down, the average latency hides why. Stormlog captures once, saves an artifact, and lets you analyse, compare and diagnose it afterwards.
+
+## What I built
+
+**The terminal interface.** I designed and built the TUI, including the diagnostics tab that compares the ranks of a distributed run and points to the first one that went wrong.
+
+**The Studio web interface.** Requests, latency charts, side-by-side comparison and exports, on top of the team's Studio API. The page does no maths of its own, and a missing value reads "Unavailable" with the reason, never zero.
+
+**The CUPTI decision.** Should Stormlog trace GPUs through NVIDIA's CUPTI by default? I ran the experiment on an NVIDIA L4 against vLLM's own profiler, with the pass marks fixed before the data came in. Kernel records matched the Nsight reference exactly, but in eager mode p95 latency rose 24 to 30% against a 5% limit. So it isn't the default. It ships as an experimental option with its limits documented.
+
+## Training
+
+- Tracks allocated, reserved and device memory across PyTorch (CUDA, ROCm, Apple MPS and CPU), TensorFlow, JAX, and MLX on Apple Silicon.
+- Catches growth before it becomes a crash, with alert thresholds, gap analysis and an OOM flight recorder that keeps the final moments.
+- Compares the ranks of a distributed run to find the one that diverged.
+- Writes diagnosis bundles with a fixed exit-code contract, so CI can gate a release on them. Logs to W&B and MLflow.
+
+## Inference
+
+- Profiles any OpenAI-compatible endpoint: time to first token, time per output token, end-to-end latency, throughput and failures.
+- Judges a run against a latency target using goodput, and compares a baseline with a candidate over repeated runs.
+- Explains slow windows. Queue saturation, KV-cache preemption and prefix-cache loss are each reported with the records behind them.
+- Watches a live vLLM server and captures its incidents. Exports Prometheus metrics and OpenTelemetry spans.
+
+## Try it
+
+```bash
+pip install "stormlog[tui,torch]"
+gpumemprof track --duration 30 --output track.json --format json
+stormlog infer diagnose run.jsonl
+```
+
+## Go deeper
+
+[What Stormlog is and how it works](/writing/what-is-stormlog) is the illustrated version. The [Leaks Lab](/projects/stormlog-leaks-lab) puts it to work on real PyTorch leaks.

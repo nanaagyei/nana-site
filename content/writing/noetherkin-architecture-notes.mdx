@@ -1,21 +1,21 @@
 ---
 slug: "noetherkin-architecture-notes"
-title: "NoetherKin: Architecture Notes, Part 1 — Protocol, CLI, and Workspace"
+title: "Noetherkin: Architecture Notes, Part 1 — Protocol, CLI, and Workspace"
 date: "2026-09-20"
-excerpt: "Part 1 of 2. NoetherKin's structure changed a lot since the first draft of this piece: it's now a released CLI, a trusted single writer, and twelve closed schemas, not a folder of intentions. Workspace layout, install flow, and the protocol's state model."
+excerpt: "Part 1 of 2. Noetherkin's structure changed a lot since the first draft of this piece: it's now a released CLI, a trusted single writer, and twelve closed schemas, not a folder of intentions. Workspace layout, install flow, and the protocol's state model."
 published: true
 companionSlug: "what-if-learning-felt-like-joining-a-team"
 ---
 
-*This was one companion piece when I first wrote it. NoetherKin has since gone from a private concept sketch to a public, released CLI (v0.2.0, wire protocol 3.0, Apache 2.0), and enough of the mechanics changed underneath that one article no longer fits. This is Part 1 of 2: protocol, CLI, and workspace. [Part 2](/writing/noetherkin-architecture-notes-part-2) covers the skills catalog, the project/track/forge catalog, a worked example, and where things actually stand today.*
+*This was one companion piece when I first wrote it. Noetherkin has since gone from a private concept sketch to a public, released CLI (v0.2.0, wire protocol 3.0, Apache 2.0), and enough of the mechanics changed underneath that one article no longer fits. This is Part 1 of 2: protocol, CLI, and workspace. [Part 2](/writing/noetherkin-architecture-notes-part-2) covers the skills catalog, the project/track/forge catalog, a worked example, and where things actually stand today.*
 
-This is a companion piece to [a more personal post](/writing/what-if-learning-felt-like-joining-a-team) about why I started building NoetherKin. That one is about motivation. This one is about mechanics: what the system actually is, how it's structured, and how state moves through it.
+This is a companion piece to [a more personal post](/writing/what-if-learning-felt-like-joining-a-team) about why I started building Noetherkin. That one is about motivation. This one is about mechanics: what the system actually is, how it's structured, and how state moves through it.
 
-If you haven't read the first piece, the short version: NoetherKin is a persistent, agent-agnostic engineering apprenticeship protocol and local CLI built around real codebases. Instead of using an AI agent primarily to generate code, it surrounds the learner with onboarding, task assignment, progressive assistance, design and code review, evidence capture, and promotion discipline, mediated by a trusted local CLI rather than a chat session. The learner still investigates, designs, implements, tests, and makes the actual engineering decisions. The system's job is structure, context, feedback, and a durable, inspectable record of growth over time.
+If you haven't read the first piece, the short version: Noetherkin is a persistent, agent-agnostic engineering apprenticeship protocol and local CLI built around real codebases. Instead of using an AI agent primarily to generate code, it surrounds the learner with onboarding, task assignment, progressive assistance, design and code review, evidence capture, and promotion discipline, mediated by a trusted local CLI rather than a chat session. The learner still investigates, designs, implements, tests, and makes the actual engineering decisions. The system's job is structure, context, feedback, and a durable, inspectable record of growth over time.
 
 This piece assumes you're comfortable with Git, repositories, coding agents, code review, and normal software development workflows.
 
-## 1. What NoetherKin actually is
+## 1. What Noetherkin actually is
 
 I'd still avoid calling it an "AI tutor." It's closer to an apprenticeship protocol with a CLI that enforces it, layered on top of a normal software engineering workspace.
 
@@ -69,7 +69,7 @@ evaluations/       structural, behavioral, and adversarial checks
 `cli/` and `core/` are the trusted boundary: deterministic code, not a model, owns schema validation, ID generation, lifecycle gates, migrations, and publication recovery. `skills/` are 21 independently installable Markdown packages that mentor and propose, never publish directly. `adapters/` project the same portable capability into whichever host you're using, `/onboarding` in Claude Code, `$onboarding` in Codex, a bare `capability:onboarding` for anything generic, without any of them getting direct write access to your record.
 
 <figure>
-  <img src="/noetherkin-images/agent-agnostic.png" alt="Three-layer diagram of NoetherKin core, portable skills and contracts, and adapters for coding agents such as Claude, Cursor, and Gemini." />
+  <img src="/noetherkin-images/agent-agnostic.png" alt="Three-layer diagram of Noetherkin core, portable skills and contracts, and adapters for coding agents such as Claude, Cursor, and Gemini." />
   <figcaption>Role contracts in the middle. Host adapters at the edge. The core is not a plugin for one tool.</figcaption>
 </figure>
 
@@ -82,7 +82,7 @@ Your own workspace, the folder you actually work in, is a different thing from t
 └── spring-petclinic-microservices/    an open-source clone, if you attach one
 ```
 
-That's a meaningful change from the earlier design, which nested the real project one level down inside a `source/` folder. It doesn't anymore: every project you attach or build lives as its own sibling folder next to `.apprenticeship/`, and NoetherKin is never installed into the project itself. `cd` into `spring-petclinic-microservices/`, and it's a completely ordinary clone: normal git history, no `.apprenticeship/` directory to accidentally include in a pull request.
+That's a meaningful change from the earlier design, which nested the real project one level down inside a `source/` folder. It doesn't anymore: every project you attach or build lives as its own sibling folder next to `.apprenticeship/`, and Noetherkin is never installed into the project itself. `cd` into `spring-petclinic-microservices/`, and it's a completely ordinary clone: normal git history, no `.apprenticeship/` directory to accidentally include in a pull request.
 
 <figure>
   <img src="/noetherkin-images/workspace-architecture.png" alt="Workspace architecture showing a project folder split into a private .apprenticeship directory and a clean source repository." />
@@ -99,7 +99,7 @@ There are three separate things to install, and each lives in exactly one place:
 
 ## 3. Getting started, for real this time
 
-The last version of this piece deliberately didn't publish install commands, because I didn't have verified ones to give you. That's no longer true. NoetherKin isn't published to a package registry, on purpose: ACP-012 retired registry publication so the capabilities install straight into an agent and the CLI builds from a checkout or a release tarball instead of trusting a registry's supply chain.
+The last version of this piece deliberately didn't publish install commands, because I didn't have verified ones to give you. That's no longer true. Noetherkin isn't published to a package registry, on purpose: ACP-012 retired registry publication so the capabilities install straight into an agent and the CLI builds from a checkout or a release tarball instead of trusting a registry's supply chain.
 
 ```sh
 npm install -g https://github.com/nanaagyei/noetherkin/releases/latest/download/noetherkin.tgz

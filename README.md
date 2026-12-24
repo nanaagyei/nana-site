@@ -13,15 +13,15 @@
 ## Stack
 
 - **Framework:** Next.js 16 (App Router, Turbopack)
-- **Styling:** Tailwind CSS v4 with OKLCH color system
-- **Typography:** Fraunces, Instrument Sans, JetBrains Mono
-- **Animation:** GSAP 3 with ScrollTrigger, Lenis smooth scroll
+- **Styling:** Tailwind CSS v4, tokens in `app/globals.css`
+- **Typography:** Mona Sans; JetBrains Mono for code
+- **Animation:** Motion, CSS and View Transitions; interactive components from [beUI](https://beui.dev) and [React Bits](https://reactbits.dev)
 - **Content:** MDX with gray-matter frontmatter, unified markdown rendering
 - **Validation:** Zod v4 for content schemas
 
 ## Design
 
-A warm, paper-and-ink palette with terracotta, moss, and ochre accents. No blue, no purple, no gradients. Typography-driven hierarchy with variable font axes (SOFT, WONK, opsz) for expressive headings. Full `prefers-reduced-motion` support.
+A living contour map sets the colours and shapes of the site. See `DESIGN.md` for the system and `PRODUCT.md` for who it serves.
 
 ## Running locally
 
@@ -37,7 +37,7 @@ Open [localhost:3000](http://localhost:3000).
 ```
 app/            Pages and layouts (App Router)
 components/     UI components (layout, sections, primitives)
-content/        MDX content (projects, writing, now)
+content/        MDX content (projects, writing)
 lib/            Utilities, data fetching, site config
 public/         Static assets and favicons
 ```

@@ -3,7 +3,6 @@ import { codeToTokens, type BundledLanguage } from "shiki";
 export interface CodeToken {
   text: string;
   color?: string;
-  italic?: boolean;
   bold?: boolean;
 }
 
@@ -18,8 +17,7 @@ export async function highlightForPrint(code: string, lang?: string | null): Pro
       line.map((t) => ({
         text: t.content,
         color: t.color,
-        // shiki FontStyle bit flags: 1 italic, 2 bold
-        italic: ((t.fontStyle ?? 0) & 1) === 1,
+        // shiki FontStyle bit flags: 2 is bold
         bold: ((t.fontStyle ?? 0) & 2) === 2,
       })),
     );

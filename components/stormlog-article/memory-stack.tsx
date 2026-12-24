@@ -156,8 +156,8 @@ export function MemoryStack() {
               className={cn(
                 "rounded-[3px] border px-2.5 py-1 text-left text-xs transition-colors duration-150",
                 i === index
-                  ? "border-terracotta bg-terracotta/10 text-ink"
-                  : "border-paper-edge text-ink-faded hover:border-ink-faded hover:text-ink",
+                  ? "border-accent bg-accent/10 text-ink"
+                  : "border-line text-ink-faded hover:border-ink-faded hover:text-ink",
               )}
             >
               <span className="mr-1.5 font-mono">{i + 1}</span>
@@ -169,7 +169,7 @@ export function MemoryStack() {
           <button
             type="button"
             onClick={togglePlay}
-            className="ml-auto rounded-[3px] px-2 py-1 font-mono text-xs text-terracotta hover:bg-paper-edge/60"
+            className="ml-auto rounded-[3px] px-2 py-1 font-mono text-xs text-accent hover:bg-line/60"
           >
             {running ? "pause" : atEnd ? "replay" : "play"}
           </button>
@@ -180,7 +180,7 @@ export function MemoryStack() {
       <div
         role="group"
         aria-label={`Device memory in state ${index + 1}: ${state.title}`}
-        className="flex h-14 w-full overflow-hidden rounded-[3px] border border-paper-edge bg-paper"
+        className="flex h-14 w-full overflow-hidden rounded-[3px] border border-line bg-ground"
       >
         {SEGMENTS.map((seg, i) => (
           <button
@@ -192,7 +192,7 @@ export function MemoryStack() {
             aria-label={`${seg.name}: ${at(state.values, i)} percent of device memory`}
             aria-describedby="memory-segment-meaning"
             className={cn(
-              "mem-seg relative h-full min-w-0 border-r border-paper last:border-r-0 focus-visible:z-10",
+              "mem-seg relative h-full min-w-0 border-r border-ground last:border-r-0 focus-visible:z-10",
               `mem-seg--${seg.key}`,
               focusKey === seg.key && "ring-2 ring-inset ring-ink/50",
             )}
@@ -203,24 +203,24 @@ export function MemoryStack() {
 
       <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-sm sm:grid-cols-4">
         {SEGMENTS.map((seg, i) => (
-          <div key={seg.key} className="flex items-start gap-2">
-            <span
-              aria-hidden="true"
-              className={cn("mt-1 inline-block h-3 w-3 shrink-0 rounded-[2px] border border-paper-edge", `mem-seg--${seg.key}`)}
-            />
-            <div>
-              <dt className="text-ink">{seg.name}</dt>
-              <dd className="font-mono text-xs text-ink-faded">
-                {at(state.values, i)}% · {seg.short}
-              </dd>
-            </div>
+          <div key={seg.key}>
+            <dt className="flex items-start gap-2 text-ink">
+              <span
+                aria-hidden="true"
+                className={cn("mt-1 inline-block h-3 w-3 shrink-0 rounded-[2px] border border-line", `mem-seg--${seg.key}`)}
+              />
+              {seg.name}
+            </dt>
+            <dd className="pl-5 text-xs text-ink-faded">
+              {at(state.values, i)}% · {seg.short}
+            </dd>
           </div>
         ))}
       </dl>
 
-      <div className="mt-5 border-t border-paper-edge pt-4" aria-live="polite">
+      <div className="mt-5 border-t border-line pt-4" aria-live="polite">
         <p className="text-sm text-ink">
-          <span className="mr-2 font-mono text-xs text-terracotta">
+          <span className="mr-2 font-mono text-xs text-accent">
             {index + 1}/{STATES.length}
           </span>
           {state.title}
@@ -230,7 +230,7 @@ export function MemoryStack() {
 
       <p
         id="memory-segment-meaning"
-        className="mt-3 rounded-[3px] bg-paper px-3 py-2 text-sm leading-relaxed text-ink-faded"
+        className="mt-3 rounded-[3px] bg-ground px-3 py-2 text-sm leading-relaxed text-ink-faded"
       >
         <span className="text-ink">{focused.name}.</span> {focused.meaning}
       </p>
@@ -245,7 +245,7 @@ export function MemoryStack() {
               Illustrative share of device memory in each scenario
             </caption>
             <thead>
-              <tr className="border-b border-paper-edge text-ink-faded">
+              <tr className="border-b border-line text-ink-faded">
                 <th scope="col" className="py-1.5 pr-3 font-normal">State</th>
                 {SEGMENTS.map((s) => (
                   <th key={s.key} scope="col" className="py-1.5 pr-3 font-normal">
@@ -256,7 +256,7 @@ export function MemoryStack() {
             </thead>
             <tbody>
               {STATES.map((s, i) => (
-                <tr key={s.id} className="border-b border-paper-edge/60">
+                <tr key={s.id} className="border-b border-line/60">
                   <th scope="row" className="py-1.5 pr-3 font-normal text-ink">
                     {i + 1}. {s.title}
                   </th>

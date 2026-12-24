@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { renderMarkdown } from "./markdown";
+import { renderMarkdown, renderArticle } from "./markdown";
+import { getPostBySlug, getPosts } from "./writing";
 
 describe("renderMarkdown", () => {
   it("turns mermaid fences into hydratable figures", async () => {
@@ -50,5 +51,24 @@ flowchart LR
 `);
 
     expect(html).toContain('aria-label="Diagram"');
+  });
+});
+
+describe("renderArticle", () => {
+  it("lists second-level headings with ids that exist in the page", async () => {
+    const { html, sections } = await renderArticle("## What `x` does\n\ntext\n\n### Deeper\n\n## Same\n\n## Same\n");
+    expect(sections).toEqual([
+      { id: "what-x-does", title: "What x does" },
+      { id: "same", title: "Same" },
+      { id: "same--2", title: "Same" },
+    ]);
+    for (const s of sections) expect(html).toContain(`id="${s.id}"`);
+  });
+
+  it("gives every written article a contents list", async () => {
+    for (const { slug } of getPosts().filter((p) => !p.standalone)) {
+      const { sections } = await renderArticle(getPostBySlug(slug)!.content);
+      expect(sections.length, slug).toBeGreaterThanOrEqual(3);
+    }
   });
 });

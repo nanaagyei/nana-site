@@ -208,11 +208,11 @@ export async function SectionsCore() {
             A Stormlog investigation tends to have five stages. They aren’t rigid, and you’ll often loop between the middle ones.
           </p>
         </Prose>
-        <ol className="space-y-0 border-y border-paper-edge">
+        <ol className="space-y-0 border-y border-line">
           {STAGES.map((s, i) => (
-            <li key={s.name} className="grid gap-1 border-b border-paper-edge/70 py-3 last:border-b-0 sm:grid-cols-[8.5rem_1fr] sm:gap-6">
+            <li key={s.name} className="grid gap-1 border-b border-line/70 py-3 last:border-b-0 sm:grid-cols-[8.5rem_1fr] sm:gap-6">
               <p className="font-display text-base text-ink">
-                <span className="mr-2 font-mono text-xs text-ink-faded">{i + 1}</span>
+                <span className="mr-2 text-xs text-ink-faded">{i + 1}</span>
                 {s.name}
               </p>
               <p className="prose-custom text-[0.9375rem] leading-relaxed">{s.body}</p>
@@ -247,7 +247,7 @@ echo $?`}
             Telemetry is only useful across tools if they agree on what an event is. Stormlog has one canonical event and one session contract, and the tracker, the CLI, diagnose bundles, OOM bundles, and the TUI all use them.
           </p>
         </Prose>
-        <dl className="divide-y divide-paper-edge border-y border-paper-edge">
+        <dl className="divide-y divide-line border-y border-line">
           {CONCEPTS.map((c) => (
             <div key={c.term} className="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-6">
               <dt className="font-mono text-sm text-ink">{c.term}</dt>

@@ -7,6 +7,8 @@ const eslintConfig = defineConfig([
   ...nextTs,
   // Override default ignores of eslint-config-next.
   globalIgnores([
+    // Vendored from React Bits.
+    "components/reactbits/**",
     // Default ignores of eslint-config-next:
     ".next/**",
     "out/**",

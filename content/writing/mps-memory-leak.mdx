@@ -6,8 +6,6 @@ excerpt: "How Stormlog helped us find and fix a subtle GPU memory leak that only
 published: true
 ---
 
-# Diagnosing a PyTorch Memory Leak on Apple MPS
-
 When we started testing Stormlog on Apple Silicon, everything worked as expected on CUDA. The memory timeline was clean, allocations were predictable, and the leak detector stayed quiet. Then we switched to the MPS backend.
 
 ## The symptom

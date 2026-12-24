@@ -1,8 +1,6 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-const DISPLAY_AXES = { fontVariationSettings: "'opsz' 72, 'SOFT' 60, 'WONK' 1" };
-
 interface SectionProps {
   id: string;
   /** Section number shown in the margin label, e.g. "03". */
@@ -16,15 +14,11 @@ export function Section({ id, number, title, children }: SectionProps) {
     <section
       id={id}
       aria-labelledby={`${id}-title`}
-      className="scroll-mt-32 border-t border-paper-edge pt-12 [&+&]:mt-16"
+      className="scroll-mt-32 border-t border-line pt-12 [&+&]:mt-16"
     >
-      <p className="mb-3 font-mono text-xs tracking-wide text-ink-faded" aria-hidden="true">
-        {number}
-      </p>
       <h2
         id={`${id}-title`}
-        className="group mb-6 font-display text-2xl font-normal tracking-tight sm:text-3xl"
-        style={DISPLAY_AXES}
+        className="group mb-6 font-display text-2xl font-light tracking-tight sm:text-3xl"
       >
         {title}
         <a
@@ -53,7 +47,7 @@ export function SubHeading({
     <h3
       id={id}
       className={cn(
-        "mt-10 mb-3 scroll-mt-32 font-display text-xl font-normal tracking-tight text-ink",
+        "mt-10 mb-3 scroll-mt-32 font-display text-xl font-light tracking-tight text-ink",
         className,
       )}
     >

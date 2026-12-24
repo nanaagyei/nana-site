@@ -1,153 +1,125 @@
 "use client";
 
-import { useState } from "react";
-import Image from "next/image";
-import { cn } from "@/lib/utils";
-import type { BookSpine, LearningItem, ReadingBook } from "@/lib/now";
+import { useMemo, useState } from "react";
+import { ArrowUpRight } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
+import { useReducedMotion } from "@/lib/hooks/use-reduced-motion";
+import { Bookshelf as Shelf } from "@/components/motion/bookshelf";
+import { MuteToggle } from "@/components/motion/mute-toggle";
+import { Tabs, TabsList, TabsTrigger } from "@/components/motion/tabs";
+import { EASE_OUT } from "@/lib/ease";
+import { useNarrow } from "@/lib/hooks/use-narrow";
+import { BOOKS, coverFor, type ShelfGroup } from "@/lib/now";
 
-const SPINE_CLASS: Record<BookSpine, string> = {
-  terracotta: "bg-terracotta text-ink-on-accent",
-  moss: "bg-moss text-ink-on-accent",
-  ochre: "bg-ochre text-ink",
-  ink: "bg-ink text-paper",
+const FILTERS = [
+  { id: "all", label: "Everything" },
+  { id: "reading", label: "Reading" },
+  { id: "studying", label: "Studying" },
+  { id: "finished", label: "Finished" },
+] as const;
+
+type Filter = (typeof FILTERS)[number]["id"];
+
+const NOTE: Record<ShelfGroup, string> = {
+  reading: "Reading now",
+  studying: "Studying",
+  finished: "Finished",
 };
 
-function CoverFace({
-  title,
-  author,
-  cover,
-  spine,
-  className,
-}: {
-  title: string;
-  author?: string;
-  cover?: string;
-  spine: BookSpine;
-  className?: string;
-}) {
-  const [failed, setFailed] = useState(!cover);
+export function Bookshelf() {
+  const [filter, setFilter] = useState<Filter>("all");
+  const [open, setOpen] = useState<string | null>("ai-engineering");
+  const [muted, setMuted] = useState(true);
+  const reduce = useReducedMotion();
+
+  const books = useMemo(
+    () =>
+      BOOKS.filter((b) => filter === "all" || b.group === filter).map((b) => ({
+        id: b.id,
+        title: b.title,
+        author: b.author,
+        spineAuthor: b.spineAuthor ?? b.author.split(" ").at(-1),
+        color: b.color,
+        thickness: b.thickness,
+        coverImage: coverFor(b),
+      })),
+    [filter],
+  );
+  const book = BOOKS.find((b) => b.id === open);
+
+  // A full shelf squeezed onto a phone leaves spines too thin to tap, so it becomes two.
+  const narrow = useNarrow();
+  const half = Math.ceil(books.length / 2);
+  const shelves = narrow && books.length > 7 ? [books.slice(0, half), books.slice(half)] : [books];
 
   return (
-    <span
-      className={cn(
-        "relative block h-full w-full overflow-hidden",
-        className
-      )}
-    >
-      {!failed && cover ? (
-        <Image
-          src={cover}
-          alt=""
-          fill
-          sizes="112px"
-          className="object-cover"
-          onError={() => setFailed(true)}
-        />
-      ) : (
-        <span
-          className={cn(
-            "flex h-full w-full flex-col justify-between p-2.5",
-            SPINE_CLASS[spine]
-          )}
+    <div>
+      <div className="flex items-center justify-between gap-4">
+        <Tabs
+          variant="underline"
+          value={filter}
+          onValueChange={(next: Filter) => {
+            setFilter(next);
+            const first = BOOKS.find((b) => next === "all" || b.group === next);
+            const stays = BOOKS.find((b) => b.id === open && (next === "all" || b.group === next));
+            setOpen(stays?.id ?? first?.id ?? null);
+          }}
+          className="min-w-0"
         >
-          <span className="font-display text-[11px] leading-[1.2] tracking-tight">
-            {title}
-          </span>
-          {author ? (
-            <span className="text-[9px] leading-snug opacity-80">{author}</span>
-          ) : null}
-        </span>
-      )}
-    </span>
-  );
-}
-
-const BOOK_HEIGHTS = ["h-[168px]", "h-[184px]", "h-[156px]", "h-[176px]"];
-
-export function Bookshelf({ books }: { books: readonly ReadingBook[] }) {
-  const [active, setActive] = useState(0);
-  const current = books[active] ?? books[0];
-
-  return (
-    <div className="max-w-[560px]">
-      <div className="-mx-4 flex items-end gap-3 overflow-x-auto px-4 pb-1 pt-6 scroll-smooth snap-x snap-mandatory sm:mx-0 sm:px-0 md:gap-4">
-        {books.map((book, i) => (
-          <a
-            key={book.title}
-            href={book.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            onMouseEnter={() => setActive(i)}
-            onFocus={() => setActive(i)}
-            className={cn(
-              "group relative snap-start shrink-0 origin-bottom rounded-sm border border-paper-edge bg-paper-deep shadow-[3px_4px_0_0_var(--paper-edge)] transition-transform duration-300 ease-out-quart",
-              "w-26 sm:w-28",
-              BOOK_HEIGHTS[i % BOOK_HEIGHTS.length],
-              "motion-safe:hover:-translate-y-3 motion-safe:hover:-rotate-2 motion-safe:focus-visible:-translate-y-3",
-              active === i && "z-10"
-            )}
-            style={{
-              rotate: `${(i % 2 === 0 ? -1.4 : 1.8) + i * 0.15}deg`,
-            }}
-          >
-            <CoverFace
-              title={book.title}
-              author={book.author}
-              cover={book.cover}
-              spine={book.spine}
-            />
-          </a>
-        ))}
+          <TabsList aria-label="Filter books">
+            {FILTERS.map((f) => (
+              <TabsTrigger key={f.id} value={f.id}>
+                {f.label}
+              </TabsTrigger>
+            ))}
+          </TabsList>
+        </Tabs>
+        <MuteToggle
+          muted={muted}
+          onMutedChange={setMuted}
+          labels={{ mute: "Mute shelf sounds" }}
+          className="size-11 shrink-0"
+        />
       </div>
-      <div className="mt-0 h-2 border-t border-paper-edge bg-paper-deep" aria-hidden="true" />
-      {current ? (
-        <p className="mt-4 min-h-11">
-          <a
-            href={current.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-sm italic text-ink transition-colors duration-200 hover:text-terracotta"
-          >
-            {current.title}
-          </a>
-          <span className="mt-0.5 block text-xs text-ink-faded">
-            {current.author}
-          </span>
-        </p>
-      ) : null}
-    </div>
-  );
-}
 
-export function LearningShelf({ items }: { items: readonly LearningItem[] }) {
-  return (
-    <ul className="space-y-4">
-      {items.map((item) => (
-        <li key={item.title}>
-          <a
-            href={item.bookHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group flex items-start gap-3"
-          >
-            <span className="relative h-18 w-12 shrink-0 overflow-hidden rounded-sm border border-paper-edge bg-paper-deep shadow-[2px_3px_0_0_var(--paper-edge)] transition-transform duration-300 ease-out-quart motion-safe:group-hover:-translate-y-1">
-              <CoverFace
-                title={item.book}
-                cover={item.cover}
-                spine={item.spine}
-              />
-            </span>
-            <span className="min-w-0 pt-0.5">
-              <span className="block text-sm text-ink transition-colors duration-200 group-hover:text-terracotta">
-                {item.title}
-              </span>
-              <span className="mt-0.5 block text-xs italic text-ink-faded">
-                {item.book}
-              </span>
-            </span>
-          </a>
-        </li>
+      {shelves.map((row, i) => (
+        <div key={i} className="mt-6">
+          <Shelf books={row} value={open} onValueChange={setOpen} height={340} coverRatio={0.72} sound={!muted} labels={{ label: i ? "More books" : "Books" }} />
+          <div aria-hidden="true" className="-mt-7 h-3 rounded-full bg-line" />
+        </div>
       ))}
-    </ul>
+
+      <div className="mt-6 min-h-20 text-center" aria-live="polite">
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div
+            key={book?.id ?? "none"}
+            initial={reduce ? false : { opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, transition: { duration: 0.1 } }}
+            transition={{ duration: 0.25, ease: EASE_OUT }}
+          >
+            {book ? (
+              <>
+                <a
+                  href={book.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group/link inline-flex min-h-11 items-center gap-1.5 text-xl font-medium text-ink hover:underline hover:decoration-signal hover:decoration-2 hover:underline-offset-4"
+                >
+                  <span>{book.title}</span>
+                  <ArrowUpRight className="nudge-up size-5 shrink-0" aria-hidden />
+                </a>
+                <p className="text-sm text-ink-soft">
+                  {book.author}. {NOTE[book.group]}
+                  {book.studying ? `: ${book.studying}` : ""}.
+                </p>
+              </>
+            ) : (
+              <p className="pt-3 text-ink-soft">Pull one out.</p>
+            )}
+          </motion.div>
+        </AnimatePresence>
+      </div>
+    </div>
   );
 }

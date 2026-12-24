@@ -31,7 +31,7 @@ export function CopyButton({ text, label }: { text: string; label: string }) {
       <button
         type="button"
         onClick={copy}
-        className="rounded-[3px] px-2 py-1 font-mono text-xs text-ink-faded transition-colors duration-150 hover:bg-paper-edge/60 hover:text-ink"
+        className="rounded-[3px] px-2 py-1 text-xs text-ink-faded transition-colors duration-150 hover:bg-line/60 hover:text-ink"
         aria-label={`Copy ${label} to clipboard`}
       >
         {state === "copied" ? "copied" : state === "failed" ? "copy failed" : "copy"}

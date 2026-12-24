@@ -1,44 +1,35 @@
+import { ViewTransition } from "react";
 import Image from "next/image";
-import { GitHubIcon } from "@/components/primitives/icons";
+import { CitationArt } from "@/components/veridex/citation-art";
 import { cn } from "@/lib/utils";
 
 type ProjectCoverProps = {
+  slug: string;
+  title: string;
   src?: string;
-  alt: string;
   sizes?: string;
-  priority?: boolean;
+  eager?: boolean;
   className?: string;
 };
 
-export function ProjectCover({
-  src,
-  alt,
-  sizes = "(min-width: 768px) 40vw, 100vw",
-  priority = false,
-  className,
-}: ProjectCoverProps) {
+/** A project's picture: its screenshot, or Veridex's diagram. It keeps its identity across pages, so it travels from the list into the project. */
+export function ProjectCover({ slug, title, src, sizes = "(min-width: 768px) 50vw, 100vw", eager, className }: ProjectCoverProps) {
   return (
-    <div
-      className={cn(
-        "relative overflow-hidden bg-paper-deep text-ink-faded",
-        className
-      )}
-    >
-      {src ? (
-        <Image
-          src={src}
-          alt={alt}
-          fill
-          sizes={sizes}
-          priority={priority}
-          className="object-cover object-top"
-        />
-      ) : (
-        <div className="absolute inset-0 flex items-center justify-center">
-          <GitHubIcon className="h-16 w-16 opacity-35 sm:h-20 sm:w-20" />
-          <span className="sr-only">{alt}</span>
-        </div>
-      )}
-    </div>
+    <ViewTransition name={`cover-${slug}`} share="morph" default="none">
+      <div className={cn("relative overflow-hidden bg-sunk text-ink", className)}>
+        {src ? (
+          <Image
+            src={src}
+            alt={slug === "noetherkin" ? "Noetherkin in a terminal: it assigns a first task and explains what to look at" : `${title} home page`}
+            fill
+            sizes={sizes}
+            preload={eager}
+            className="object-cover object-top"
+          />
+        ) : (
+          <CitationArt />
+        )}
+      </div>
+    </ViewTransition>
   );
 }

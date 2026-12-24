@@ -17,7 +17,7 @@ export function StackTable({ caption, columns, rows }: StackTableProps) {
       <table role="table" className="w-full border-collapse text-left text-sm">
         <caption className="sr-only">{caption}</caption>
         <thead role="rowgroup">
-          <tr role="row" className="border-b border-paper-edge">
+          <tr role="row" className="border-b border-line">
             {columns.map((c) => (
               <th key={c} role="columnheader" scope="col" className="px-3 py-2 align-bottom font-normal text-ink-faded">
                 {c}
@@ -27,7 +27,7 @@ export function StackTable({ caption, columns, rows }: StackTableProps) {
         </thead>
         <tbody role="rowgroup">
           {rows.map((cells, r) => (
-            <tr key={r} role="row" className="border-b border-paper-edge/70 align-top">
+            <tr key={r} role="row" className="border-b border-line/70 align-top">
               {cells.map((cell, c) =>
                 c === 0 ? (
                   <th key={c} role="rowheader" scope="row" className="px-3 py-2.5 font-normal text-ink">

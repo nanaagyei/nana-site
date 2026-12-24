@@ -93,7 +93,7 @@ export async function buildArticleDocument({ post, tree: provided, meta = [] }: 
 
         {/* Masthead */}
         <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "baseline", marginBottom: 30 }}>
-          <Text style={{ fontFamily: FONT.serif, fontSize: 16, fontWeight: 600, color: COLOR.accent }}>{SITE.mark}</Text>
+          <Text style={{ fontFamily: FONT.sans, fontSize: 16, fontWeight: 600, color: COLOR.accent }}>{SITE.mark}</Text>
           <Text style={{ fontFamily: FONT.sans, fontSize: 7.5, letterSpacing: 1.6, color: COLOR.faded }}>
             NOTES & ESSAYS
           </Text>
@@ -103,14 +103,14 @@ export async function buildArticleDocument({ post, tree: provided, meta = [] }: 
         {/* Title block */}
         <Text
           {...bookmark(pdfText(post.title))}
-          style={{ fontFamily: FONT.serif, fontSize: 27, fontWeight: 600, lineHeight: 1.15, color: COLOR.ink }}
+          style={{ fontFamily: FONT.sans, fontSize: 27, fontWeight: 600, lineHeight: 1.15, color: COLOR.ink }}
         >
           {pdfText(post.title)}
         </Text>
 
         <View style={{ flexDirection: "row", marginTop: 14, marginBottom: 4 }}>
-          <View style={{ width: 2, backgroundColor: COLOR.ochre, marginRight: 11 }} />
-          <Text style={{ flex: 1, fontSize: 11.5, lineHeight: 1.55, fontStyle: "italic", color: COLOR.soft }}>
+          <View style={{ width: 2, backgroundColor: COLOR.signal, marginRight: 11 }} />
+          <Text style={{ flex: 1, fontSize: 11.5, lineHeight: 1.55, color: COLOR.soft }}>
             {pdfText(post.excerpt)}
           </Text>
         </View>
@@ -163,7 +163,7 @@ export async function buildArticleDocument({ post, tree: provided, meta = [] }: 
         {/* Closing */}
         <View wrap={false} style={{ marginTop: 26 }}>
           <Text style={{ textAlign: "center", color: COLOR.accent, letterSpacing: 6, fontSize: 11 }}>• • •</Text>
-          <Text style={{ textAlign: "center", fontSize: 10.5, fontStyle: "italic", color: COLOR.soft, marginTop: 8 }}>
+          <Text style={{ textAlign: "center", fontSize: 10.5, color: COLOR.soft, marginTop: 8 }}>
             That’s the piece. If it earned a margin note, I’d love to hear it.
           </Text>
           <Text style={{ textAlign: "center", fontFamily: FONT.sans, fontSize: 8, color: COLOR.faded, marginTop: 3 }}>

@@ -18,8 +18,8 @@ interface RoadmapStageProps {
 }
 
 const STAGE_STYLE = {
-  shipped: { rule: "border-moss", marker: "●", text: "text-moss", border: "border-solid" },
-  building: { rule: "border-ochre", marker: "◐", text: "text-ochre", border: "border-solid" },
+  shipped: { rule: "border-iris", marker: "●", text: "text-iris", border: "border-solid" },
+  building: { rule: "border-signal", marker: "◐", text: "text-ink", border: "border-solid" },
   researching: { rule: "border-ink-faded", marker: "○", text: "text-ink-faded", border: "border-dashed" },
 } as const;
 
@@ -48,7 +48,7 @@ export function RoadmapStage({ stage, title, lead, items }: RoadmapStageProps) {
                       href={`${REPO}/issues/${n}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-terracotta underline underline-offset-2 hover:text-ink"
+                      className="text-accent underline underline-offset-2 hover:text-ink"
                       aria-label={`Stormlog issue ${n} on GitHub`}
                     >
                       #{n}

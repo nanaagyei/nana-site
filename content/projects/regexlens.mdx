@@ -2,6 +2,8 @@
 slug: "regexlens"
 title: "RegexLens"
 subtitle: "Interactive regex debugger with real-time visualization"
+summary: "Type a pattern and watch it match. Captures and groups light up as you go."
+field: "software"
 year: 2025
 status: "shipped"
 role: "Creator"
@@ -11,7 +13,17 @@ links:
   site: "https://regexlens.dev"
 cover: "/images/projects/regexlens.png"
 featured: true
-order: 2
+order: 4
 ---
 
-RegexLens is a web-based regex debugger that visualizes pattern matching in real time. You write a regex, paste in test strings, and see matches, captures, and groups highlighted as you type. Saved patterns are backed by PostgreSQL so you can build and revisit a library of tested expressions. Built with Next.js 16, TypeScript 5.7 in strict mode, and React 19, with Vitest for unit tests and Playwright for end-to-end coverage.
+## The problem
+
+A regular expression either matches or it doesn't, and when it doesn't, it won't say why. RegexLens shows you.
+
+## How it works
+
+Write a pattern and paste in some test strings. Matches, captures and groups are highlighted as you type. Patterns worth keeping are saved, so you can build a library of tested expressions and come back to it.
+
+## Under the hood
+
+Next.js 16, React 19 and TypeScript in strict mode, with saved patterns in PostgreSQL. Vitest covers the units and Playwright covers it end to end.

@@ -1,255 +1,106 @@
-"use client";
-
-import { useRef } from "react";
 import Link from "next/link";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
-import { Reveal } from "@/components/primitives/reveal";
-import { Pill } from "@/components/primitives/pill";
-import { GitHubIcon, ExternalLinkIcon } from "@/components/primitives/icons";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { GitHubIcon } from "@/components/primitives/icons";
 import { ProjectCover } from "@/components/primitives/project-cover";
+import { VeridexDemo } from "@/components/veridex/veridex-demo";
+import { getFeaturedProjects, type Project } from "@/lib/projects";
 import { cn } from "@/lib/utils";
 
-gsap.registerPlugin(ScrollTrigger);
+const link = "group/link inline-flex min-h-11 items-center gap-1.5 font-medium link";
 
-type FeaturedProject = {
-  slug: string;
-  title: string;
-  subtitle: string;
-  year: number;
-  stack: string[];
-  github: string;
-  site?: string;
-  image?: string;
-  subItems?: { label: string; href: string }[];
-};
-
-const FEATURED: FeaturedProject[] = [
-  {
-    slug: "noetherkin",
-    title: "Noetherkin",
-    subtitle: "Agent-agnostic apprenticeship protocol and CLI for learning engineering inside real codebases",
-    year: 2026,
-    stack: ["TypeScript", "Node.js", "CLI", "Agent Skills"],
-    github: "https://github.com/nanaagyei/noetherkin",
-    image: "/noetherkin-images/noetherkin-hero.png",
-  },
-  {
-    slug: "stormlog",
-    title: "Stormlog",
-    subtitle: "GPU memory profiling for PyTorch & TensorFlow",
-    year: 2025,
-    stack: ["Python", "PyTorch", "Textual"],
-    github: "https://github.com/Silas-Asamoah/stormlog",
-    site: "https://stormlog.dev",
-    image: "/images/projects/stormlog.png",
-    subItems: [
-      { label: "PyPI", href: "https://pypi.org/project/stormlog/" },
-      { label: "Leaks Lab", href: "https://github.com/nanaagyei/stormlog-leaks-lab" },
-    ],
-  },
-  {
-    slug: "regexlens",
-    title: "RegexLens",
-    subtitle: "Interactive regex debugger with real-time visualization",
-    year: 2025,
-    stack: ["Next.js", "TypeScript", "React"],
-    github: "https://github.com/nanaagyei/regexlens",
-    site: "https://regexlens.dev",
-    image: "/images/projects/regexlens.png",
-  },
-  {
-    slug: "nkwapa",
-    title: "Nkwapa",
-    subtitle: "Offline-first EMR for hypertension and diabetes programs",
-    year: 2024,
-    stack: ["React", "Node.js", "PostgreSQL"],
-    github: "",
-    site: "https://staging.nkwapa.app",
-    image: "/images/projects/nkwapa.png",
-  },
-  {
-    slug: "akomapa-academy",
-    title: "Akomapa Academy",
-    subtitle: "Global health education and leadership for student clinicians",
-    year: 2026,
-    stack: ["Next.js", "TypeScript", "React"],
-    github: "",
-    site: "https://academy.akomapa.org",
-    image: "/images/projects/akomapa-academy.png",
-  },
-];
-
-function FeaturedCard({
-  project,
-  index,
-}: {
-  project: FeaturedProject;
-  index: number;
-}) {
-  const cardRef = useRef<HTMLDivElement>(null);
-  const imageRef = useRef<HTMLDivElement>(null);
-
-  useGSAP(
-    () => {
-      if (!imageRef.current || !cardRef.current) return;
-
-      const prefersReducedMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-      ).matches;
-
-      if (prefersReducedMotion) return;
-
-      gsap.to(imageRef.current, {
-        y: -40,
-        ease: "none",
-        scrollTrigger: {
-          trigger: cardRef.current,
-          start: "top bottom",
-          end: "bottom top",
-          scrub: true,
-        },
-      });
-    },
-    { scope: cardRef }
-  );
-
-  const isWide = index === 0;
-  const primaryLink = project.site || project.github;
-
+function Links({ project }: { project: Project }) {
   return (
-    <Reveal delay={index * 0.08}>
-      <div
-        ref={cardRef}
-        className={cn(
-          "group",
-          isWide ? "col-span-full md:col-span-2" : "col-span-full md:col-span-1"
-        )}
+    <div className="flex flex-wrap items-center gap-x-6">
+      {project.links?.site ? (
+        <a href={project.links.site} target="_blank" rel="noopener noreferrer" className={link} aria-label={`${project.title}: visit the site`}>
+          Visit <ArrowUpRight className="nudge-up size-4" aria-hidden />
+        </a>
+      ) : null}
+      {project.links?.github ? (
+        <a href={project.links.github} target="_blank" rel="noopener noreferrer" className={link} aria-label={`${project.title} on GitHub`}>
+          <GitHubIcon /> GitHub
+        </a>
+      ) : null}
+    </div>
+  );
+}
+
+function Entry({ project, layout }: { project: Project; layout: "wide" | "wide-flip" | "half" }) {
+  const wide = layout !== "half";
+  return (
+    <article
+      className={cn(
+        "group",
+        wide ? "grid items-center gap-6 md:col-span-2 md:grid-cols-[1.5fr_1fr] md:gap-12" : "flex flex-col gap-5",
+      )}
+    >
+      <Link
+        href={`/projects/${project.slug}`}
+        aria-hidden="true"
+        tabIndex={-1}
+        className={cn("block overflow-hidden rounded-md", layout === "wide-flip" && "md:order-last")}
       >
-        {(() => {
-          const wrapper = (
-            <div className="relative mb-4 overflow-hidden rounded-sm bg-paper-deep">
-              <div
-                ref={imageRef}
-                className={cn(
-                  "relative will-change-transform",
-                  isWide ? "aspect-video" : "aspect-4/3"
-                )}
-              >
-                <ProjectCover
-                  src={project.image}
-                  alt={`${project.title} screenshot`}
-                  sizes={
-                    isWide
-                      ? "(min-width: 768px) 66vw, 100vw"
-                      : "(min-width: 768px) 50vw, 100vw"
-                  }
-                  priority={index === 0}
-                  className="h-full w-full"
-                />
-              </div>
-            </div>
-          );
-
-          return primaryLink ? (
-            <a href={primaryLink} target="_blank" rel="noopener noreferrer">
-              {wrapper}
-            </a>
-          ) : (
-            wrapper
-          );
-        })()}
-
-        {/* Meta */}
-        <div>
-          <div className="flex items-start justify-between gap-4">
-            <h3
-              className="font-display text-xl font-normal tracking-tight"
-              style={{
-                fontVariationSettings: "'opsz' 48, 'SOFT' 60, 'WONK' 1",
-              }}
-            >
-              {project.title}
-            </h3>
-            <div className="flex shrink-0 items-center gap-3 pt-1">
-              {project.github && (
-                <a
-                  href={project.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-ink-faded transition-colors duration-200 hover:text-ink"
-                  aria-label={`${project.title} on GitHub`}
-                >
-                  <GitHubIcon />
-                </a>
-              )}
-              {project.site && (
-                <a
-                  href={project.site}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-ink-faded transition-colors duration-200 hover:text-terracotta"
-                  aria-label={`${project.title} live site`}
-                >
-                  <ExternalLinkIcon />
-                </a>
-              )}
-            </div>
-          </div>
-          <p className="mt-1 text-sm text-ink-soft">{project.subtitle}</p>
-          {project.subItems && (
-            <div className="mt-2 flex gap-3">
-              {project.subItems.map((item) => (
-                <a
-                  key={item.label}
-                  href={item.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-xs text-terracotta transition-colors duration-200 hover:text-ink"
-                >
-                  {item.label} →
-                </a>
-              ))}
-            </div>
-          )}
-          <div className="mt-3 flex flex-wrap gap-1.5">
-            {project.stack.map((tech) => (
-              <Pill key={tech} variant="moss">
-                {tech}
-              </Pill>
-            ))}
-            <Pill>{project.year}</Pill>
-          </div>
+        <ProjectCover
+          slug={project.slug}
+          title={project.title}
+          src={project.cover}
+          sizes={wide ? "(min-width: 1240px) 720px, 100vw" : "(min-width: 768px) 50vw, 100vw"}
+          className="aspect-16/10 transition-transform duration-400 ease-out-expo motion-safe:group-hover:scale-[1.03]"
+        />
+      </Link>
+      <div>
+        <h3 className={cn("font-light tracking-[-0.025em]", wide ? "text-3xl sm:text-4xl" : "text-2xl")}>
+          <Link href={`/projects/${project.slug}`} className="hover:underline hover:decoration-signal hover:decoration-2 hover:underline-offset-4">
+            {project.title}
+          </Link>
+        </h3>
+        <p className="mt-3 max-w-[46ch] text-ink-soft">{project.summary}</p>
+        <div className="mt-3">
+          <Links project={project} />
         </div>
       </div>
-    </Reveal>
+    </article>
   );
 }
 
 export function Work() {
-  return (
-    <section id="work" className="px-4 py-[min(12vh,96px)] sm:px-6 sm:py-[min(12vh,128px)]">
-      <div className="mx-auto max-w-[1200px]">
-        <Reveal>
-          <div className="mb-12 flex items-baseline justify-between">
-            <h2 className="font-display text-2xl font-normal tracking-[-0.02em] text-ink-faded">
-              Selected work
-            </h2>
-            <Link
-              href="/projects"
-              className="text-sm text-terracotta transition-colors duration-200 hover:text-ink"
-            >
-              all projects
-            </Link>
-          </div>
-        </Reveal>
+  const [lead, ...rest] = getFeaturedProjects();
+  if (!lead) return null;
 
-        <div className="grid grid-cols-1 gap-x-8 gap-y-10 sm:gap-y-12 md:grid-cols-2">
-          {FEATURED.map((project, i) => (
-            <FeaturedCard key={project.slug} project={project} index={i} />
+  return (
+    <section id="work" className="px-4 pt-20 pb-24 sm:px-6 sm:pt-28 sm:pb-32">
+      <div className="mx-auto max-w-[1240px]">
+        <h2 className="sr-only">Work</h2>
+        <div className="mb-8 grid gap-x-12 gap-y-4 md:grid-cols-[1fr_1fr] md:items-end">
+          <h3 className="text-[clamp(2.75rem,7vw,5.25rem)] leading-[0.95] font-light tracking-[-0.035em]">
+            {lead.title}
+          </h3>
+          <div>
+            <p className="max-w-[50ch] text-lg leading-snug text-ink-soft">{lead.summary}</p>
+            <div className="mt-2 flex flex-wrap gap-x-6">
+              <Link href={`/projects/${lead.slug}`} className={link}>
+                How it works <ArrowRight className="nudge-right size-4" aria-hidden />
+              </Link>
+              <Links project={lead} />
+            </div>
+          </div>
+        </div>
+
+        <VeridexDemo />
+
+        <div className="mt-24 grid gap-x-10 gap-y-20 sm:mt-32 md:grid-cols-2">
+          {rest.map((project, i) => (
+            <Entry
+              key={project.slug}
+              project={project}
+              layout={i === 0 ? "wide" : i === 1 ? "wide-flip" : i === rest.length - 1 && rest.length % 2 ? "wide" : "half"}
+            />
           ))}
         </div>
+
+        <Link href="/projects" className={cn(link, "mt-16 text-lg")}>
+          All projects <ArrowRight className="nudge-right size-5" aria-hidden />
+        </Link>
       </div>
     </section>
   );
