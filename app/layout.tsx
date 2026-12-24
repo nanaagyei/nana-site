@@ -74,12 +74,11 @@ export const metadata: Metadata = {
   },
 };
 
-export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fcfcfb" },
-    { media: "(prefers-color-scheme: dark)", color: "#111110" },
-  ],
-};
+/**
+ * Tells browsers that both themes are taken care of. Without it Safari's Adaptive Dark Mode recolours the text of a light page
+ * on a dark Mac, but not the sky, which is a canvas.
+ */
+export const viewport: Viewport = { colorScheme: "light dark" };
 
 /** Everything the search palette can open. */
 const entries: CommandEntry[] = [
@@ -112,7 +111,7 @@ export default function RootLayout({
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem("theme");if(t==="dark"||(t!=="light"&&matchMedia("(prefers-color-scheme:dark)").matches)){document.documentElement.classList.add("dark")}}catch(e){}})()`,
+            __html: `(function(){try{if(localStorage.getItem("theme")==="dark"){document.documentElement.classList.add("dark")}}catch(e){}})()`,
           }}
         />
       </head>

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { ProjectIndex } from "@/components/projects/project-index";
-import { ProjectCover } from "@/components/primitives/project-cover";
+import { Sky } from "@/components/day/sky";
 import { getProjects } from "@/lib/projects";
 
 export const metadata: Metadata = {
@@ -10,27 +10,20 @@ export const metadata: Metadata = {
 };
 
 export default function ProjectsPage() {
-  const projects = getProjects().map((p, i) => ({
+  const projects = getProjects().map((p) => ({
     slug: p.slug,
     title: p.title,
     summary: p.summary,
     field: p.field,
-    cover: p.cover || p.slug === "veridex" ? (
-      <ProjectCover
-        slug={p.slug}
-        title={p.title}
-        src={p.cover}
-        eager={i < 3}
-        sizes="(min-width: 768px) 600px, 100vw"
-        className="aspect-16/10"
-      />
-    ) : null,
+    cover: p.cover ?? (p.slug === "veridex" ? "/images/projects/veridex-art.svg" : null),
   }));
 
   return (
-    <div className="px-4 pt-32 pb-24 sm:px-6">
-      <div className="mx-auto max-w-[1240px]">
-        <h1 className="text-[clamp(3rem,8vw,6rem)] leading-[0.95] font-light tracking-[-0.035em]">Work</h1>
+    <div className="day day-night relative isolate">
+      <Sky sun={false} />
+      <div className="dark px-4 pt-32 pb-28 text-ink sm:px-8">
+        <i data-hour="2" className="absolute top-0" />
+        <h1 className="font-display text-[clamp(5.5rem,22vw,20rem)] leading-[0.8] font-light tracking-[-0.055em]">Work</h1>
         <ProjectIndex projects={projects} />
       </div>
     </div>
