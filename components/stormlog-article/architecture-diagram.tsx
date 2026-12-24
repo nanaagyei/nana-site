@@ -55,24 +55,24 @@ export function ArchitectureDiagram() {
     >
       <ol className="space-y-0">
         {LAYERS.map((layer, i) => (
-          <li key={layer.title} className="relative border border-paper-edge bg-paper first:rounded-t-[4px] last:rounded-b-[4px] [&+&]:-mt-px">
+          <li key={layer.title} className="relative border border-line bg-ground first:rounded-t-[4px] last:rounded-b-[4px] [&+&]:-mt-px">
             <details className="group">
               <summary className="flex cursor-pointer list-none flex-col gap-2 px-4 py-3 marker:hidden [&::-webkit-details-marker]:hidden">
                 <span className="flex items-baseline gap-3">
-                  <span className="font-mono text-xs text-ink-faded" aria-hidden="true">{i + 1}</span>
+                  <span className="text-xs text-ink-faded" aria-hidden="true">{i + 1}</span>
                   <span className="text-sm text-ink">{layer.title}</span>
-                  <span className="ml-auto font-mono text-xs text-terracotta transition-transform duration-150 group-open:rotate-90" aria-hidden="true">▸</span>
+                  <span className="ml-auto font-mono text-xs text-accent transition-transform duration-150 group-open:rotate-90" aria-hidden="true">▸</span>
                 </span>
                 <span className="text-sm text-ink-faded">{layer.summary}</span>
                 <span className="flex flex-wrap gap-1.5" aria-label="Modules in this layer">
                   {layer.modules.map((m) => (
-                    <span key={m} className="rounded-[3px] bg-paper-deep px-2 py-0.5 font-mono text-xs text-ink-soft">
+                    <span key={m} className="rounded-[3px] bg-sunk px-2 py-0.5 font-mono text-xs text-ink-soft">
                       {m}
                     </span>
                   ))}
                 </span>
               </summary>
-              <p className="border-t border-paper-edge px-4 py-3 text-sm leading-relaxed text-ink-faded">
+              <p className="border-t border-line px-4 py-3 text-sm leading-relaxed text-ink-faded">
                 {layer.detail}
               </p>
             </details>

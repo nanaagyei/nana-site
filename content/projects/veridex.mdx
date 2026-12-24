@@ -1,15 +1,58 @@
 ---
 slug: "veridex"
 title: "Veridex"
-subtitle: "RAG evaluation framework using RAGAS and FAISS"
-year: 2025
+subtitle: "RAG evaluation that checks its own citations"
+summary: "Ingests a small, specialist corpus, answers questions from it, then measures whether the evidence was right and whether every citation is real."
+field: "ai-systems"
+year: 2026
+since: "April 2026"
 status: "active"
 role: "Creator"
-stack: ["Python", "RAGAS", "FAISS", "ChromaDB", "Click"]
+stack: ["Python", "FAISS", "ChromaDB", "RAGAS", "Sentence-Transformers", "Typer", "Gradio"]
 links:
   github: "https://github.com/nanaagyei/veridex"
 featured: true
-order: 3
+order: 0
 ---
 
-Veridex is a CLI-driven RAG evaluation framework that provides a repeatable workflow for benchmarking retrieval pipelines. It ingests documents into chunks, builds FAISS or ChromaDB vector stores, runs retrieval queries against ground-truth datasets, and generates evaluation metrics using RAGAS including faithfulness, answer relevancy, and context precision. Built to make RAG quality measurement systematic rather than ad hoc.
+## The problem
+
+A retrieval system can sound right and still be wrong. It may fetch the wrong passage, ignore the right one, or cite a source it never saw. Reading a few answers won't tell you which, and swapping a component on instinct won't tell you whether it helped.
+
+Veridex makes that a repeatable experiment for small, domain-specific corpora: hold everything fixed, change one part, compare the runs.
+
+## How it works
+
+**Ingest.** PDFs, Markdown and web pages are normalised, and each document gets a deterministic SHA-256 ID, so the same input always produces the same record.
+
+**Chunk.** Recursive, Markdown-aware splitting. The default is 700 characters with a 120-character overlap.
+
+**Embed.** Sentence-Transformers locally, or OpenAI through the same interface.
+
+**Retrieve.** Dense search with FAISS or ChromaDB, sparse search with TF-IDF, or a hybrid that merges both with reciprocal rank fusion. A reranker can then rescore the top candidates.
+
+**Answer.** The prompt requires the model to cite the ID of each chunk it used, and to say so when it doesn't have enough information. OpenAI and Ollama both work.
+
+**Verify.** Every cited chunk ID is compared with the chunks that were actually retrieved. An ID that was never retrieved is a hallucinated citation, and it gets flagged.
+
+## What it measures
+
+RAGAS scores each answer for faithfulness, answer relevance and context precision. A heuristic evaluator stands in when there is no model available.
+
+The benchmark holds 30 curated questions on hypertension, diabetes, COVID-19 and mental health, social media, e-health, and research on non-communicable disease in Ghana. Each has a reference answer and the source it should come from.
+
+Chunking, embeddings and questions stay fixed while only the retrieval backend changes. Each run saves its config, metrics and answers, and a report compares them question by question.
+
+## Why it's built this way
+
+The loader, chunker, embedder, retriever, generator, evaluator and artifact writer each sit behind a small Python Protocol. Any one can be replaced without touching the rest, which is what makes a one-variable comparison possible.
+
+## Try it
+
+```bash
+veridex ingest          # load the sample corpus
+veridex benchmark-all   # run FAISS and Chroma, then compare
+veridex ui              # chat with the corpus and see its sources
+```
+
+The suite has 77 tests, covering ingestion through reporting.

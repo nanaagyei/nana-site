@@ -3,9 +3,9 @@ import { SITE } from "./site";
 
 export const OG_IMAGE = {
   url: "/images/screen-meta.png",
-  width: 3840,
-  height: 2080,
-  alt: `${SITE.name} — ${SITE.description}`,
+  width: 2400,
+  height: 1260,
+  alt: `${SITE.name}, over a contour map`,
 } as const;
 
 export const socialImages = [OG_IMAGE];

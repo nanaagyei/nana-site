@@ -2,7 +2,7 @@ import { createHighlighter, type Highlighter } from "shiki";
 
 export type CodeLang = "bash" | "python" | "json" | "text";
 
-const THEMES = { light: "github-light", dark: "github-dark-dimmed" } as const;
+const THEMES = { light: "github-light-high-contrast", dark: "github-dark-high-contrast" } as const;
 
 let highlighterPromise: Promise<Highlighter> | undefined;
 

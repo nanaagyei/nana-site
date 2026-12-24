@@ -95,8 +95,8 @@ export function ArticleNav({ sections, articleId }: ArticleNavProps) {
               <span
                 aria-hidden="true"
                 className={cn(
-                  "mt-[0.45rem] h-px w-3 shrink-0 transition-all duration-150",
-                  isActive ? "w-5 bg-terracotta" : "bg-paper-edge group-hover:bg-ink-faded",
+                  "mt-[0.45rem] h-px w-3 shrink-0 transition-[width,background-color] duration-150",
+                  isActive ? "w-5 bg-signal" : "bg-line group-hover:bg-ink-faded",
                 )}
               />
               <span>
@@ -119,7 +119,7 @@ export function ArticleNav({ sections, articleId }: ArticleNavProps) {
       >
         <div
           ref={barRef}
-          className="h-full origin-left bg-terracotta"
+          className="h-full origin-left bg-signal"
           style={{ transform: "scaleX(0)" }}
         />
       </div>
@@ -129,14 +129,14 @@ export function ArticleNav({ sections, articleId }: ArticleNavProps) {
         aria-label="On this page"
         className="sticky top-28 hidden max-h-[calc(100vh-9rem)] self-start overflow-y-auto pr-2 lg:block"
       >
-        <p className="mb-3 font-mono text-xs uppercase tracking-wide text-ink-faded">
+        <p className="mb-3 text-xs font-medium text-ink-faded">
           On this page
         </p>
         {list()}
       </nav>
 
       {/* Mobile and tablet: sticky bar with a collapsible list */}
-      <div className="sticky top-[3.75rem] z-30 -mx-4 border-b border-paper-edge bg-paper/95 px-4 backdrop-blur-sm sm:-mx-6 sm:px-6 lg:hidden">
+      <div className="sticky top-[3.75rem] z-30 -mx-4 border-b border-line bg-ground px-4 sm:-mx-6 sm:px-6 lg:hidden">
         <button
           ref={menuButtonRef}
           type="button"
@@ -146,20 +146,18 @@ export function ArticleNav({ sections, articleId }: ArticleNavProps) {
           className="flex w-full items-center justify-between gap-3 py-2.5 text-left text-sm"
         >
           <span className="min-w-0 truncate">
-            <span className="mr-2 font-mono text-xs text-ink-faded">
-              {String(activeIndex + 1).padStart(2, "0")}/{String(sections.length).padStart(2, "0")}
-            </span>
+            <span className="mr-2 text-ink-faded">On this page</span>
             <span className="text-ink">{active?.title}</span>
           </span>
-          <span className="shrink-0 font-mono text-xs text-terracotta">
-            {menuOpen ? "close" : "sections"}
+          <span className="shrink-0 text-ink-faded">
+            {menuOpen ? "Close" : "Show all"}
           </span>
         </button>
         <nav
           id="article-section-menu"
           aria-label="Sections"
           hidden={!menuOpen}
-          className="max-h-[60vh] overflow-y-auto border-t border-paper-edge py-3"
+          className="max-h-[60vh] overflow-y-auto border-t border-line py-3"
         >
           {list(closeMenu)}
         </nav>

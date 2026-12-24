@@ -1,26 +1,25 @@
 import path from "path";
 import { Font, StyleSheet } from "@react-pdf/renderer";
 
-/** Print palette: the site's paper-and-ink tones, tuned for white paper and ink economy. */
+/** Print palette: the site's ink, tuned for white paper and ink economy. */
 export const COLOR = {
-  ink: "#1d1814",
-  soft: "#3b332c",
-  faded: "#7a6f66",
-  rule: "#d9d1c7",
-  wash: "#f6f2ec",
-  accent: "#a2432b",
-  ochre: "#c58a1c",
+  ink: "#161615",
+  soft: "#3a3a37",
+  faded: "#666660",
+  rule: "#d9d9d5",
+  wash: "#f4f4f2",
+  accent: "#161615",
+  signal: "#b83c0c",
 } as const;
 
 export const FONT = {
-  serif: "Fraunces",
-  sans: "InstrumentSans",
+  sans: "MonaSans",
   mono: "SourceCodePro",
 } as const;
 
 const FONTS = path.join(process.cwd(), "node_modules", "@expo-google-fonts");
 
-/** `name` like "400Regular" or "600SemiBold_Italic", as the package lays them out. */
+/** `name` like "400Regular", as the package lays them out. */
 function file(pkg: string, prefix: string, name: string) {
   return path.join(FONTS, pkg, name, `${prefix}_${name}.ttf`);
 }
@@ -32,28 +31,17 @@ export function registerPdfFonts() {
   if (registered) return;
   registered = true;
 
-  const family = (
-    name: string,
-    pkg: string,
-    prefix: string,
-    faces: [number, boolean][],
-  ) =>
+  const family = (name: string, pkg: string, prefix: string, weights: (400 | 600 | 700)[]) =>
     Font.register({
       family: name,
-      fonts: faces.map(([fontWeight, italic]) => {
-        const label = { 400: "400Regular", 600: "600SemiBold", 700: "700Bold" }[fontWeight];
-        return {
-          src: file(pkg, prefix, `${label}${italic ? "_Italic" : ""}`),
-          fontWeight,
-          ...(italic ? { fontStyle: "italic" as const } : {}),
-        };
-      }),
+      fonts: weights.map((fontWeight) => ({
+        src: file(pkg, prefix, { 400: "400Regular", 600: "600SemiBold", 700: "700Bold" }[fontWeight]),
+        fontWeight,
+      })),
     });
 
-  const all: [number, boolean][] = [[400, false], [400, true], [600, false], [600, true], [700, false], [700, true]];
-  family(FONT.serif, "fraunces", "Fraunces", all);
-  family(FONT.sans, "instrument-sans", "InstrumentSans", all.filter(([w]) => w !== 700));
-  family(FONT.mono, "source-code-pro", "SourceCodePro", [[400, false], [400, true], [600, false]]);
+  family(FONT.sans, "mona-sans", "MonaSans", [400, 600, 700]);
+  family(FONT.mono, "source-code-pro", "SourceCodePro", [400, 600]);
 
   // Hyphenating mid-word reads badly in a ragged-right column.
   Font.registerHyphenationCallback((word) => [word]);
@@ -123,7 +111,7 @@ export const styles = StyleSheet.create({
   page: {
     backgroundColor: "#ffffff",
     color: COLOR.ink,
-    fontFamily: FONT.serif,
+    fontFamily: FONT.sans,
     fontSize: 10.5,
     lineHeight: 1.6,
     paddingTop: 76,

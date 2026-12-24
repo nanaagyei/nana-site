@@ -43,7 +43,7 @@ export function LeakChart() {
     >
       <InViewBox className="chart-motion">
         <div className="flex gap-3">
-          <div className="flex w-12 shrink-0 flex-col justify-between pb-6 text-right font-mono text-xs text-ink-faded" aria-hidden="true">
+          <div className="flex w-12 shrink-0 flex-col justify-between pb-6 text-right text-xs text-ink-faded" aria-hidden="true">
             <span>10 GB</span>
             <span>5</span>
             <span>0</span>
@@ -52,16 +52,16 @@ export function LeakChart() {
             <div className="relative">
               <svg viewBox={`0 0 ${W} ${H}`} className="chart-svg block w-full overflow-visible" role="img" aria-label="Line chart. Healthy run flattens. Retention run climbs to capacity at step 40.">
                 {[0, 0.5, 1].map((f) => (
-                  <line key={f} x1="0" x2={W} y1={H * f} y2={H * f} stroke="var(--paper-edge)" strokeWidth="0.6" strokeDasharray={f === 0 ? "3 2" : undefined} />
+                  <line key={f} x1="0" x2={W} y1={H * f} y2={H * f} stroke="var(--line)" strokeWidth="0.6" strokeDasharray={f === 0 ? "3 2" : undefined} />
                 ))}
-                <path className="chart-line" d={path(healthy)} fill="none" stroke="var(--moss)" strokeWidth="1.4" strokeLinejoin="round" strokeDasharray="4 2.5" />
-                <path className="chart-line chart-line--lead" d={path(retention)} fill="none" stroke="var(--terracotta)" strokeWidth="2.2" strokeLinejoin="round" />
+                <path className="chart-line" d={path(healthy)} fill="none" stroke="var(--iris)" strokeWidth="1.4" strokeLinejoin="round" strokeDasharray="4 2.5" />
+                <path className="chart-line chart-line--lead" d={path(retention)} fill="none" stroke="var(--accent)" strokeWidth="2.2" strokeLinejoin="round" />
               </svg>
-              <span className="absolute top-0 right-0 -translate-y-full pb-1 font-mono text-xs text-ink-faded">device capacity</span>
-              <span className="absolute right-0 -translate-y-full pb-1 font-mono text-xs text-moss" style={{ top: "70%" }}>healthy run</span>
-              <span className="absolute top-[14%] right-[26%] font-mono text-xs text-terracotta">retention run</span>
+              <span className="absolute top-0 right-0 -translate-y-full pb-1 text-xs text-ink-faded">device capacity</span>
+              <span className="absolute right-0 -translate-y-full pb-1 font-mono text-xs text-iris" style={{ top: "70%" }}>healthy run</span>
+              <span className="absolute top-[14%] right-[26%] font-mono text-xs text-accent">retention run</span>
             </div>
-            <div className="mt-1 flex justify-between font-mono text-xs text-ink-faded" aria-hidden="true">
+            <div className="mt-1 flex justify-between text-xs text-ink-faded" aria-hidden="true">
               <span>step 0</span>
               <span>20</span>
               <span>step 40</span>
@@ -71,11 +71,11 @@ export function LeakChart() {
 
         <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-sm text-ink-faded" aria-label="Legend">
           <li className="flex items-center gap-2">
-            <svg width="26" height="6" aria-hidden="true"><line x1="0" y1="3" x2="26" y2="3" stroke="var(--moss)" strokeWidth="1.6" strokeDasharray="4 2.5" /></svg>
+            <svg width="26" height="6" aria-hidden="true"><line x1="0" y1="3" x2="26" y2="3" stroke="var(--iris)" strokeWidth="1.6" strokeDasharray="4 2.5" /></svg>
             healthy run (dashed)
           </li>
           <li className="flex items-center gap-2">
-            <svg width="26" height="6" aria-hidden="true"><line x1="0" y1="3" x2="26" y2="3" stroke="var(--terracotta)" strokeWidth="2.6" /></svg>
+            <svg width="26" height="6" aria-hidden="true"><line x1="0" y1="3" x2="26" y2="3" stroke="var(--accent)" strokeWidth="2.6" /></svg>
             retention run (solid, heavier)
           </li>
         </ul>
@@ -86,7 +86,7 @@ export function LeakChart() {
             <table className="w-full min-w-[26rem] border-collapse text-left text-xs">
               <caption className="sr-only">Illustrative allocated memory in gigabytes at selected steps</caption>
               <thead>
-                <tr className="border-b border-paper-edge text-ink-faded">
+                <tr className="border-b border-line text-ink-faded">
                   <th scope="col" className="py-1.5 pr-3 font-normal">Step</th>
                   <th scope="col" className="py-1.5 pr-3 font-normal">Healthy run (GB)</th>
                   <th scope="col" className="py-1.5 pr-3 font-normal">Retention run (GB)</th>
@@ -94,7 +94,7 @@ export function LeakChart() {
               </thead>
               <tbody>
                 {TABLE_STEPS.map((s) => (
-                  <tr key={s} className="border-b border-paper-edge/60">
+                  <tr key={s} className="border-b border-line/60">
                     <th scope="row" className="py-1.5 pr-3 font-normal text-ink">{s}</th>
                     <td className="py-1.5 pr-3 font-mono text-ink-soft">{at(healthy, s).toFixed(2)}</td>
                     <td className="py-1.5 pr-3 font-mono text-ink-soft">{at(retention, s).toFixed(2)}</td>

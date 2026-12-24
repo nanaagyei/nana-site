@@ -110,7 +110,7 @@ export async function SectionsIntro() {
             You don’t need to know CUDA to follow the rest of this page. A handful of ideas cover most of it.
           </p>
         </Prose>
-        <dl className="divide-y divide-paper-edge border-y border-paper-edge">
+        <dl className="divide-y divide-line border-y border-line">
           {TERMS.map((t) => (
             <div key={t.term} className="grid gap-1 py-4 sm:grid-cols-[11rem_1fr] sm:gap-6">
               <dt className="font-display text-base text-ink">{t.term}</dt>
@@ -237,10 +237,10 @@ export async function SectionsIntro() {
         </Prose>
         <ul className="grid gap-x-8 gap-y-6 sm:grid-cols-2">
           {PERSONAS.map((p) => (
-            <li key={p.who} className="border-t border-paper-edge pt-3">
+            <li key={p.who} className="border-t border-line pt-3">
               <p className="font-display text-base text-ink">{p.who}</p>
               <p className="mt-1 text-[0.9375rem] leading-relaxed text-ink-soft">{p.body}</p>
-              <p className="mt-3 overflow-x-auto rounded-[3px] bg-paper-deep px-3 py-2 font-mono text-xs whitespace-nowrap text-ink-soft" tabIndex={0}>
+              <p className="mt-3 overflow-x-auto rounded-[3px] bg-sunk px-3 py-2 font-mono text-xs whitespace-nowrap text-ink-soft" tabIndex={0}>
                 {p.fragment}
               </p>
             </li>
@@ -307,7 +307,7 @@ print(f"Events: {stats.get('total_events', 0)}")`}
         <p className="text-sm text-ink-faded">
           Both examples follow the usage guide in the{" "}
           <ExtLink href={LINKS.docs}>Stormlog documentation</ExtLink>. See also the{" "}
-          <Link href="/projects/stormlog" className="text-terracotta underline underline-offset-2 hover:text-ink">
+          <Link href="/projects/stormlog" className="text-accent underline underline-offset-2 hover:text-ink">
             Stormlog project page
           </Link>
           .

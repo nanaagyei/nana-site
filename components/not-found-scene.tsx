@@ -1,82 +1,56 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import Link from "next/link";
-import { motion, useReducedMotion } from "motion/react";
+import { LivingTerrain } from "@/components/landscape/living-terrain";
 
-const ease = [0.16, 1, 0.3, 1] as const;
-
+/** The visitor has walked off the map. A lens uncovers the ground around the pointer; home is flagged somewhere on it. */
 export function NotFoundScene() {
-  const reduce = useReducedMotion();
+  const ref = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const onMove = (e: PointerEvent) => {
+      const box = el.getBoundingClientRect();
+      el.style.setProperty("--x", `${e.clientX - box.left}px`);
+      el.style.setProperty("--y", `${e.clientY - box.top}px`);
+    };
+    el.addEventListener("pointermove", onMove);
+    el.addEventListener("pointerdown", onMove);
+    return () => {
+      el.removeEventListener("pointermove", onMove);
+      el.removeEventListener("pointerdown", onMove);
+    };
+  }, []);
 
   return (
-    <div className="flex min-h-[80vh] flex-col items-center justify-center px-6 py-24 text-center">
-      <motion.div
-        className="relative mb-10 flex h-44 w-32 items-center justify-center rounded-sm border border-paper-edge bg-paper-deep"
-        initial={reduce ? false : { opacity: 0, y: 18, rotate: -10 }}
-        animate={{ opacity: 1, y: 0, rotate: -3 }}
-        transition={
-          reduce
-            ? { duration: 0 }
-            : { type: "spring", stiffness: 100, damping: 18 }
-        }
-      >
-        <span
-          className="font-display text-5xl font-normal tracking-tight text-ink-faded"
-          style={{
-            fontVariationSettings: "'opsz' 72, 'SOFT' 80, 'WONK' 1",
-          }}
-        >
-          404
+    <section
+      ref={ref}
+      className="relative isolate flex min-h-svh touch-pan-y flex-col justify-end overflow-hidden bg-field-sunk text-on-field [--x:68%] [--y:34%]"
+    >
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 bg-[linear-gradient(var(--field-line)_1px,transparent_1px),linear-gradient(90deg,var(--field-line)_1px,transparent_1px)] bg-[size:6rem_6rem] opacity-50"
+      />
+      <div className="absolute inset-0 -z-10 [mask-image:radial-gradient(circle_at_var(--x)_var(--y),#000_min(24vw,11rem),transparent_calc(min(24vw,11rem)+2px))]">
+        <LivingTerrain className="absolute inset-0" />
+        <span aria-hidden="true" className="absolute top-[63%] left-[78%] flex flex-col items-start">
+          <span className="rounded-sm bg-ink px-3 py-1 text-lg text-ground">Home</span>
+          <span className="h-10 w-1 bg-on-field" />
         </span>
-      </motion.div>
+      </div>
 
-      <motion.h1
-        className="font-display text-4xl font-normal tracking-tight"
-        style={{
-          fontVariationSettings: "'opsz' 72, 'SOFT' 80, 'WONK' 1",
-        }}
-        initial={reduce ? false : { opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={reduce ? { duration: 0 } : { duration: 0.6, delay: 0.08, ease }}
-      >
-        Nothing here
-      </motion.h1>
-
-      <motion.p
-        className="mt-4 max-w-[36ch] text-sm leading-relaxed text-ink-soft"
-        initial={reduce ? false : { opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={reduce ? { duration: 0 } : { duration: 0.55, delay: 0.16, ease }}
-      >
-        This page is missing, moved, or never existed. The rest of the site is
-        still here.
-      </motion.p>
-
-      <motion.div
-        className="mt-8 flex flex-wrap items-center justify-center gap-6"
-        initial={reduce ? false : { opacity: 0, y: 8 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={reduce ? { duration: 0 } : { duration: 0.5, delay: 0.24, ease }}
-      >
-        <Link
-          href="/"
-          className="text-sm text-terracotta transition-colors duration-200 hover:text-ink"
-        >
-          back home
+      <div className="pointer-events-none mx-auto w-full max-w-[1288px] px-4 pb-14 sm:px-6">
+        <p className="font-display text-[clamp(7rem,30vw,20rem)] leading-[0.8] font-light tracking-[-0.03em]" aria-hidden="true">
+          404
+        </p>
+        <h1 className="mt-8 text-3xl font-light text-on-field sm:text-4xl">You&apos;re off the map.</h1>
+        <p className="mt-3 max-w-[40ch] text-lg">This page doesn&apos;t exist. Look around, home is out there somewhere.</p>
+        <Link href="/" className="btn pointer-events-auto mt-7">
+          Take me home
         </Link>
-        <Link
-          href="/projects"
-          className="text-sm text-ink-faded transition-colors duration-200 hover:text-terracotta"
-        >
-          projects
-        </Link>
-        <Link
-          href="/writing"
-          className="text-sm text-ink-faded transition-colors duration-200 hover:text-terracotta"
-        >
-          writing
-        </Link>
-      </motion.div>
-    </div>
+      </div>
+    </section>
   );
 }

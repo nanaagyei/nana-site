@@ -19,12 +19,12 @@ function Lane({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex flex-col rounded-[4px] border border-paper-edge bg-paper p-4">
-      <p className="font-mono text-xs uppercase tracking-wide text-ink-faded">{kicker}</p>
+    <div className="flex flex-col rounded-[4px] border border-line bg-ground p-4">
+      <p className="text-xs font-medium text-ink-faded">{kicker}</p>
       <p className="mt-1 font-display text-lg leading-snug text-ink">{question}</p>
       <p className="mt-3 text-sm text-ink-faded">{subject}</p>
       <div className="my-3 flex justify-center text-ink-faded" aria-hidden="true">↓</div>
-      <p className="rounded-[3px] bg-paper-deep px-3 py-2 text-center font-mono text-sm text-ink">{tool}</p>
+      <p className="rounded-[3px] bg-sunk px-3 py-2 text-center font-mono text-sm text-ink">{tool}</p>
       <div className="my-4">{children}</div>
       <p className="mt-auto text-center text-sm text-ink-faded">{output}</p>
     </div>
@@ -48,10 +48,10 @@ export function ProfilerTracker() {
           output="Snapshots and a summary"
         >
           <div className="relative h-16" role="img" aria-label="A timeline with one bracketed span. Memory is captured at its start and at its end.">
-            <div className="absolute inset-x-0 top-8 h-px bg-paper-edge" />
-            <div className="absolute top-3 right-[18%] left-[18%] h-10 rounded-[3px] border border-terracotta/70 bg-terracotta/5" />
-            <span className="pt-snap absolute top-6 left-[18%] h-4 w-4 -translate-x-1/2 rounded-full border-2 border-terracotta bg-paper" />
-            <span className="pt-snap absolute top-6 left-[82%] h-4 w-4 -translate-x-1/2 rounded-full border-2 border-terracotta bg-paper" style={{ "--i": 3 } as React.CSSProperties} />
+            <div className="absolute inset-x-0 top-8 h-px bg-line" />
+            <div className="absolute top-3 right-[18%] left-[18%] h-10 rounded-[3px] border border-accent/70 bg-accent/5" />
+            <span className="pt-snap absolute top-6 left-[18%] h-4 w-4 -translate-x-1/2 rounded-full border-2 border-accent bg-ground" />
+            <span className="pt-snap absolute top-6 left-[82%] h-4 w-4 -translate-x-1/2 rounded-full border-2 border-accent bg-ground" style={{ "--i": 3 } as React.CSSProperties} />
             <span className="absolute top-0 left-1/2 -translate-x-1/2 font-mono text-[0.6875rem] text-ink-faded">train_step()</span>
             <span className="absolute bottom-0 left-[18%] -translate-x-1/2 font-mono text-[0.6875rem] text-ink-faded">before</span>
             <span className="absolute bottom-0 left-[82%] -translate-x-1/2 font-mono text-[0.6875rem] text-ink-faded">after</span>
@@ -66,7 +66,7 @@ export function ProfilerTracker() {
           output="Periodic telemetry events"
         >
           <div className="relative h-16" role="img" aria-label="A long timeline with evenly spaced samples. One sample near the end crosses a threshold and raises an alert.">
-            <div className="absolute inset-x-0 top-8 h-px bg-paper-edge" />
+            <div className="absolute inset-x-0 top-8 h-px bg-line" />
             {TICKS.map((i) => (
               <span
                 key={i}
@@ -75,10 +75,10 @@ export function ProfilerTracker() {
               />
             ))}
             <span
-              className="pt-tick absolute top-5 h-6 w-[3px] -translate-x-1/2 bg-terracotta"
+              className="pt-tick absolute top-5 h-6 w-[3px] -translate-x-1/2 bg-accent"
               style={{ left: `${4 + 9 * 9.2}%`, "--i": 9 } as React.CSSProperties}
             />
-            <span className="absolute top-0 left-[86.8%] -translate-x-1/2 font-mono text-[0.6875rem] text-terracotta">alert</span>
+            <span className="absolute top-0 left-[86.8%] -translate-x-1/2 font-mono text-[0.6875rem] text-accent">alert</span>
             <span className="absolute bottom-0 left-[4%] font-mono text-[0.6875rem] text-ink-faded">start</span>
             <span className="absolute right-[4%] bottom-0 font-mono text-[0.6875rem] text-ink-faded">time →</span>
           </div>

@@ -1,23 +1,19 @@
-import type { Metadata } from "next";
-import { Fraunces, Instrument_Sans, JetBrains_Mono } from "next/font/google";
-import { SmoothScrollProvider } from "@/components/layout/smooth-scroll-provider";
+import type { Metadata, Viewport } from "next";
+import { JetBrains_Mono, Mona_Sans } from "next/font/google";
+import type { CommandEntry } from "@/components/layout/command-menu";
 import { Nav } from "@/components/layout/nav";
 import { Footer } from "@/components/layout/footer";
 import { ContactBubble } from "@/components/contact-bubble";
+import { getProjects } from "@/lib/projects";
 import { SITE } from "@/lib/site";
+import { getPosts } from "@/lib/writing";
 import { defaultOpenGraph, defaultTwitter } from "@/lib/metadata";
 import "./globals.css";
 
-const fraunces = Fraunces({
+const mona = Mona_Sans({
   subsets: ["latin"],
-  variable: "--font-fraunces",
-  display: "swap",
-  axes: ["SOFT", "WONK", "opsz"],
-});
-
-const instrumentSans = Instrument_Sans({
-  subsets: ["latin"],
-  variable: "--font-instrument-sans",
+  axes: ["wdth"],
+  variable: "--font-mona",
   display: "swap",
 });
 
@@ -25,6 +21,7 @@ const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
   variable: "--font-jetbrains-mono",
   display: "swap",
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -36,9 +33,12 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   keywords: [
     "Prince Agyei Tuffour",
-    "software engineer",
-    "ML engineer",
+    "AI systems",
     "machine learning",
+    "RAG evaluation",
+    "GPU memory profiling",
+    "mathematics",
+    "software engineering",
     "open source",
     "developer tools",
     "Python",
@@ -74,6 +74,30 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#fcfcfb" },
+    { media: "(prefers-color-scheme: dark)", color: "#111110" },
+  ],
+};
+
+/** Everything the search palette can open. */
+const entries: CommandEntry[] = [
+  ...getProjects().map((p) => ({
+    id: `project-${p.slug}`,
+    label: p.title,
+    href: `/projects/${p.slug}`,
+    group: "Projects" as const,
+    keywords: [p.subtitle, ...p.stack],
+  })),
+  ...getPosts().map((p) => ({
+    id: `post-${p.slug}`,
+    label: p.title,
+    href: `/writing/${p.slug}`,
+    group: "Writing" as const,
+  })),
+];
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -82,7 +106,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${fraunces.variable} ${instrumentSans.variable} ${jetbrainsMono.variable}`}
+      className={`${mona.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
       <head>
@@ -102,12 +126,13 @@ export default function RootLayout({
               "@type": "Person",
               name: SITE.name,
               url: SITE.url,
-              jobTitle: "Software Engineer",
               description: SITE.description,
               sameAs: [SITE.social.github, SITE.social.linkedin],
               knowsAbout: [
-                "Software Engineering",
+                "AI Systems",
                 "Machine Learning",
+                "Mathematics",
+                "Software Engineering",
                 "Python",
                 "TypeScript",
                 "PyTorch",
@@ -116,12 +141,18 @@ export default function RootLayout({
             }),
           }}
         />
-        <SmoothScrollProvider>
-          <Nav />
-          <main>{children}</main>
-          <Footer />
-          <ContactBubble />
-        </SmoothScrollProvider>
+        <a
+          href="#main"
+          className="fixed top-2 left-2 z-[70] -translate-y-20 rounded-md bg-signal px-5 py-3 font-medium text-on-signal focus:translate-y-0"
+        >
+          Skip to content
+        </a>
+        <Nav entries={entries} />
+        <main id="main" tabIndex={-1} className="overflow-x-clip outline-none">
+          {children}
+        </main>
+        <Footer />
+        <ContactBubble />
       </body>
     </html>
   );

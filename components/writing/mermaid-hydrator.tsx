@@ -35,13 +35,13 @@ function colorToHex(color: string): string {
 
 function configureMermaid() {
   const isDark = document.documentElement.classList.contains("dark");
-  const paper = cssVarToHex("--paper");
-  const paperDeep = cssVarToHex("--paper-deep");
-  const paperEdge = cssVarToHex("--paper-edge");
+  const ground = cssVarToHex("--ground");
+  const sunk = cssVarToHex("--sunk");
+  const line = cssVarToHex("--line");
   const ink = cssVarToHex("--ink");
   const inkSoft = cssVarToHex("--ink-soft");
   const inkFaded = cssVarToHex("--ink-faded");
-  const terracotta = cssVarToHex("--terracotta");
+  const accent = cssVarToHex("--accent");
   const fontFamily = getComputedStyle(document.body).fontFamily;
 
   mermaid.initialize({
@@ -53,25 +53,25 @@ function configureMermaid() {
     fontFamily,
     themeVariables: {
       darkMode: isDark,
-      background: paperDeep,
+      background: sunk,
       fontFamily,
-      primaryColor: paper,
+      primaryColor: ground,
       primaryTextColor: ink,
-      primaryBorderColor: terracotta,
-      secondaryColor: paper,
+      primaryBorderColor: accent,
+      secondaryColor: ground,
       secondaryTextColor: inkSoft,
-      secondaryBorderColor: paperEdge,
-      tertiaryColor: paper,
+      secondaryBorderColor: line,
+      tertiaryColor: ground,
       tertiaryTextColor: inkFaded,
-      tertiaryBorderColor: paperEdge,
+      tertiaryBorderColor: line,
       lineColor: inkFaded,
       textColor: ink,
-      mainBkg: paper,
-      nodeBorder: terracotta,
-      clusterBkg: paper,
-      clusterBorder: paperEdge,
+      mainBkg: ground,
+      nodeBorder: accent,
+      clusterBkg: ground,
+      clusterBorder: line,
       titleColor: ink,
-      edgeLabelBackground: paperDeep,
+      edgeLabelBackground: sunk,
       clusterLabelColor: inkSoft,
     },
     flowchart: {
