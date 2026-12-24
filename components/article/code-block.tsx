@@ -16,9 +16,9 @@ export async function CodeBlock({ code, lang, label, caption }: CodeBlockProps) 
   const html = await highlightCode(trimmed, lang);
 
   return (
-    <figure data-lang={lang} className="code-block my-6 overflow-hidden rounded-[4px] border border-paper-edge bg-paper-deep">
-      <div className="flex items-center justify-between gap-3 border-b border-paper-edge px-3 py-1.5">
-        <span className="truncate font-mono text-xs text-ink-faded">
+    <figure data-lang={lang} className="code-block my-6 overflow-hidden rounded-[4px] border border-line bg-sunk">
+      <div className="flex items-center justify-between gap-3 border-b border-line px-3 py-1.5">
+        <span className="truncate text-xs text-ink-faded">
           {label ?? lang}
         </span>
         {isPrinting() ? null : <CopyButton text={trimmed} label={label ?? lang} />}
@@ -27,12 +27,12 @@ export async function CodeBlock({ code, lang, label, caption }: CodeBlockProps) 
         className="code-block__body overflow-x-auto"
         // Focusable so keyboard users can scroll long lines.
         tabIndex={0}
-        role="region"
+        role="group"
         aria-label={`${label ?? lang} code`}
         dangerouslySetInnerHTML={{ __html: html }}
       />
       {caption ? (
-        <figcaption className="border-t border-paper-edge px-3 py-2 text-sm leading-relaxed text-ink-faded">
+        <figcaption className="border-t border-line px-3 py-2 text-sm leading-relaxed text-ink-faded">
           {caption}
         </figcaption>
       ) : null}

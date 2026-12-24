@@ -48,9 +48,9 @@ export function SignalLayers() {
         <ol className="space-y-0">
           {LAYERS.map((layer, i) => (
             <li key={layer.name}>
-              <div className="grid gap-x-6 gap-y-1 border border-paper-edge bg-paper px-4 py-3 first:rounded-t-[4px] last:rounded-b-[4px] sm:grid-cols-[9rem_1fr] [&+&]:-mt-px">
+              <div className="grid gap-x-6 gap-y-1 border border-line bg-ground px-4 py-3 first:rounded-t-[4px] last:rounded-b-[4px] sm:grid-cols-[9rem_1fr] [&+&]:-mt-px">
                 <div>
-                  <p className="font-mono text-xs uppercase tracking-wide text-ink-faded">{layer.name}</p>
+                  <p className="text-xs font-medium text-ink-faded">{layer.name}</p>
                   <p className="text-sm text-ink">{layer.what}</p>
                 </div>
                 <p className="text-sm leading-relaxed text-ink-faded">{layer.how}</p>

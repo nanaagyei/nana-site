@@ -67,10 +67,10 @@ export function InferenceFlow() {
       <ol className="space-y-0">
         {HOPS.map((hop, i) => (
           <li key={hop.node}>
-            <div className="grid gap-x-6 gap-y-2 border border-paper-edge bg-paper px-4 py-3 first:rounded-t-[4px] last:rounded-b-[4px] md:grid-cols-[11rem_1fr] [&+&]:-mt-px">
+            <div className="grid gap-x-6 gap-y-2 border border-line bg-ground px-4 py-3 first:rounded-t-[4px] last:rounded-b-[4px] md:grid-cols-[11rem_1fr] [&+&]:-mt-px">
               <div>
                 <p className="text-sm text-ink">{hop.node}</p>
-                <p className="font-mono text-xs text-ink-faded">{hop.sees}</p>
+                <p className="text-xs text-ink-faded">{hop.sees}</p>
               </div>
               <ul className="space-y-2">
                 {hop.items.map((item) => (
@@ -78,9 +78,9 @@ export function InferenceFlow() {
                     <span
                       className={cn(
                         "mr-2 inline-block rounded-[3px] border px-1.5 py-px font-mono text-[0.6875rem] align-[1px]",
-                        item.status === "released" && "border-moss/60 text-moss",
-                        item.status === "optional" && "border-moss/60 border-dashed text-moss",
-                        item.status === "dev" && "border-ochre/70 text-ochre",
+                        item.status === "released" && "border-iris/60 text-iris",
+                        item.status === "optional" && "border-iris/60 border-dashed text-iris",
+                        item.status === "dev" && "border-signal text-ink",
                         item.status === "planned" && "border-ink-faded/60 border-dotted text-ink-faded",
                       )}
                     >

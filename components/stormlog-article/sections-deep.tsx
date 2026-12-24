@@ -160,7 +160,7 @@ stormlog infer analyze artifacts/infer_poisson.jsonl`}
             A client can see that latency rose. It can’t see why. The active roadmap (<ExtLink href={ISSUE(210)}>#210</ExtLink>) is about closing that gap by joining five kinds of evidence:
           </p>
         </Prose>
-        <ol className="space-y-0 border-y border-paper-edge text-[0.9375rem]">
+        <ol className="space-y-0 border-y border-line text-[0.9375rem]">
           {[
             ["a request", "what the client sent and saw", "released"],
             ["server, process, and GPU identity", "which machine and device the numbers belong to", "released, optional collector"],
@@ -168,14 +168,14 @@ stormlog infer analyze artifacts/infer_poisson.jsonl`}
             ["bounded GPU activity", "a trace window around the incident", "in development"],
             ["an evidence-backed explanation", "findings with their evidence and limits", "planned"],
           ].map(([what, detail, state], i) => (
-            <li key={what} className="grid gap-x-6 gap-y-0.5 border-b border-paper-edge/70 py-3 last:border-b-0 sm:grid-cols-[14rem_1fr]">
+            <li key={what} className="grid gap-x-6 gap-y-0.5 border-b border-line/70 py-3 last:border-b-0 sm:grid-cols-[14rem_1fr]">
               <p className="text-ink">
-                <span className="mr-2 font-mono text-xs text-ink-faded">{i + 1}</span>
+                <span className="mr-2 text-xs text-ink-faded">{i + 1}</span>
                 {what}
               </p>
               <div>
                 <p className="text-ink-faded">{detail}</p>
-                <p className="mt-0.5 font-mono text-xs text-ink-faded">{state}</p>
+                <p className="mt-0.5 text-xs text-ink-faded">{state}</p>
               </div>
             </li>
           ))}
@@ -414,7 +414,7 @@ stormlog infer analyze infer.jsonl`}
             This page is the map. These are the places it points to, and what each one teaches.
           </p>
         </Prose>
-        <ul className="divide-y divide-paper-edge border-y border-paper-edge">
+        <ul className="divide-y divide-line border-y border-line">
           {[
             [LINKS.blogIntro, "Introducing Stormlog", "The original case for keeping evidence after the first crash."],
             [LINKS.blogStart, "Getting started", "Install, instrument, and run a first profile with the CLI, the API, and the TUI."],
@@ -427,7 +427,7 @@ stormlog infer analyze infer.jsonl`}
           ].map(([href, title, body]) => (
             <li key={href}>
               <a href={href} target="_blank" rel="noopener noreferrer" className="group block py-3.5">
-                <span className="text-ink transition-colors duration-150 group-hover:text-terracotta">{title}</span>
+                <span className="text-ink transition-colors duration-150 group-hover:underline group-hover:decoration-signal group-hover:decoration-2 group-hover:underline-offset-4">{title}</span>
                 <span className="mt-0.5 block text-sm leading-relaxed text-ink-faded">{body}</span>
               </a>
             </li>
@@ -435,15 +435,15 @@ stormlog infer analyze infer.jsonl`}
         </ul>
         <p className="text-sm text-ink-faded">
           More from me on Stormlog:{" "}
-          <Link href="/writing/stormlog-tutorial-walkthrough" className="text-terracotta underline underline-offset-2 hover:text-ink">
+          <Link href="/writing/stormlog-tutorial-walkthrough" className="text-accent underline underline-offset-2 hover:text-ink">
             what I learned walking through the tutorial
           </Link>
           ,{" "}
-          <Link href="/writing/oom-flight-recorder-deep-dive" className="text-terracotta underline underline-offset-2 hover:text-ink">
+          <Link href="/writing/oom-flight-recorder-deep-dive" className="text-accent underline underline-offset-2 hover:text-ink">
             the OOM flight recorder
           </Link>
           , and{" "}
-          <Link href="/writing/mps-memory-leak" className="text-terracotta underline underline-offset-2 hover:text-ink">
+          <Link href="/writing/mps-memory-leak" className="text-accent underline underline-offset-2 hover:text-ink">
             a leak that only showed on Apple MPS
           </Link>
           .

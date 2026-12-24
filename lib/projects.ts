@@ -4,11 +4,26 @@ import matter from "gray-matter";
 import readingTime from "reading-time";
 import { z } from "zod/v4";
 
+export const FIELDS = {
+  "ai-systems": "AI Systems",
+  "machine-learning": "Machine Learning",
+  software: "Software Engineering",
+} as const;
+
+export type Field = keyof typeof FIELDS;
+
 const projectSchema = z.object({
   slug: z.string(),
   title: z.string(),
   subtitle: z.string(),
+  /** One or two plain sentences, shown wherever the project is listed. */
+  summary: z.string(),
+  field: z.enum(["ai-systems", "machine-learning", "software"]),
+  /** Latest release, shown on the project page only. Update VERSIONS_AS_OF with it. */
+  version: z.string().optional(),
   year: z.number(),
+  /** A more exact start than `year`, such as "April 2026". */
+  since: z.string().optional(),
   status: z.enum(["active", "shipped", "archived"]),
   role: z.string(),
   collaborators: z.array(z.string()).optional(),
@@ -30,6 +45,8 @@ export type Project = z.infer<typeof projectSchema> & {
   readingTime: string;
   content: string;
 };
+
+export const VERSIONS_AS_OF = "December 2026";
 
 const CONTENT_DIR = path.join(process.cwd(), "content", "projects");
 

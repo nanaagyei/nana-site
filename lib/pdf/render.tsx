@@ -110,7 +110,7 @@ function inline(nodes: PhrasingContent[], ctx: RenderContext): ReactNode[] {
         return [pdfText(node.value.replace(/\s*\n\s*/g, " "))];
       case "emphasis":
         return [
-          <Text key={nextKey(ctx)} style={{ fontStyle: "italic" }}>
+          <Text key={nextKey(ctx)} style={{ fontWeight: 600 }}>
             {inline(node.children, ctx)}
           </Text>,
         ];
@@ -165,7 +165,7 @@ function inline(nodes: PhrasingContent[], ctx: RenderContext): ReactNode[] {
           idx = ctx.footnotes.length - 1;
         }
         return [
-          <Text key={nextKey(ctx)} style={{ fontFamily: FONT.sans, fontSize: 7, color: COLOR.ochre, fontWeight: 600 }}>
+          <Text key={nextKey(ctx)} style={{ fontFamily: FONT.sans, fontSize: 7, color: COLOR.signal, fontWeight: 600 }}>
             {`(${idx + 1})`}
           </Text>,
         ];
@@ -187,7 +187,7 @@ function inline(nodes: PhrasingContent[], ctx: RenderContext): ReactNode[] {
 const block = {
   paragraph: { marginBottom: 9 },
   h2: {
-    fontFamily: FONT.serif,
+    fontFamily: FONT.sans,
     fontSize: 17,
     fontWeight: 600,
     lineHeight: 1.25,
@@ -196,7 +196,7 @@ const block = {
     marginBottom: 8,
   },
   h3: {
-    fontFamily: FONT.serif,
+    fontFamily: FONT.sans,
     fontSize: 13,
     fontWeight: 600,
     lineHeight: 1.3,
@@ -269,7 +269,7 @@ function codeBlock(node: Code, ctx: RenderContext) {
         <Text style={{ fontFamily: FONT.sans, fontSize: 7, letterSpacing: 1, color: COLOR.accent, fontWeight: 600 }}>
           DIAGRAM
         </Text>
-        <Text style={{ fontFamily: FONT.serif, fontSize: 10.5, fontStyle: "italic", marginTop: 2 }}>
+        <Text style={{ fontFamily: FONT.sans, fontSize: 10.5, marginTop: 2 }}>
           {pdfText(label)}
         </Text>
         <Text style={{ fontFamily: FONT.sans, fontSize: 8, color: COLOR.faded, marginTop: 3, lineHeight: 1.4 }}>
@@ -311,7 +311,6 @@ function codeBlock(node: Code, ctx: RenderContext) {
                   style={{
                     color: t.color ?? COLOR.soft,
                     fontWeight: t.bold ? 600 : 400,
-                    fontStyle: t.italic ? "italic" : "normal",
                   }}
                 >
                   {pdfText(t.text, true)}
@@ -342,7 +341,7 @@ function listEntry(item: ListItem, marker: string, ctx: RenderContext, depth: nu
         style={{
           width: 18,
           color: COLOR.accent,
-          fontFamily: marker.length > 1 && marker !== "–" ? FONT.mono : FONT.serif,
+          fontFamily: marker.length > 1 && marker !== "–" ? FONT.mono : FONT.sans,
           fontSize: marker.length > 1 && marker !== "–" ? 8.5 : 10.5,
         }}
       >
@@ -374,11 +373,11 @@ function quoteBlock(node: Blockquote, ctx: RenderContext) {
         paddingLeft: 12,
         paddingVertical: 2,
         borderLeftWidth: 2.2,
-        borderLeftColor: COLOR.ochre,
+        borderLeftColor: COLOR.signal,
       }}
     >
       {node.children.map((child, i) => (
-        <View key={i} style={{ fontStyle: "italic", color: COLOR.soft }}>
+        <View key={i} style={{ color: COLOR.soft }}>
           {renderBlock(child, ctx)}
         </View>
       ))}
@@ -418,7 +417,7 @@ function tableBlock(node: Table, ctx: RenderContext) {
               <View key={c} style={{ width: `${((Math.sqrt(weights[c] ?? 4) / total) * 100).toFixed(2)}%`, paddingVertical: 5, paddingHorizontal: 6 }}>
                 <Text
                   style={{
-                    fontFamily: r === 0 ? FONT.sans : FONT.serif,
+                    fontFamily: r === 0 ? FONT.sans : FONT.sans,
                     fontWeight: r === 0 ? 600 : 400,
                     fontSize: r === 0 ? 8 : 9,
                     lineHeight: 1.4,
@@ -458,12 +457,12 @@ function diagramFigure(node: DiagramFigure, ctx: RenderContext) {
       <Text style={{ fontFamily: FONT.sans, fontSize: 7, letterSpacing: 1.2, color: COLOR.accent, fontWeight: 600 }}>
         {pdfText(node.label.toUpperCase())}
       </Text>
-      <Text style={{ fontFamily: FONT.serif, fontSize: 12, fontWeight: 600, lineHeight: 1.3, marginTop: 2 }}>
+      <Text style={{ fontFamily: FONT.sans, fontSize: 12, fontWeight: 600, lineHeight: 1.3, marginTop: 2 }}>
         {pdfText(node.title)}
       </Text>
       <Text style={{ fontSize: 9.5, lineHeight: 1.55, color: COLOR.soft, marginTop: 5 }}>{pdfText(node.description)}</Text>
       {node.caption ? (
-        <Text style={{ fontFamily: FONT.sans, fontSize: 8, lineHeight: 1.45, fontStyle: "italic", color: COLOR.faded, marginTop: 5 }}>
+        <Text style={{ fontFamily: FONT.sans, fontSize: 8, lineHeight: 1.45, color: COLOR.faded, marginTop: 5 }}>
           {pdfText(node.caption)}
         </Text>
       ) : null}
@@ -589,7 +588,7 @@ export function FootnoteList({ ctx }: { ctx: RenderContext }) {
         const text = body.map((b) => ("children" in b ? inline(b.children as PhrasingContent[], ctx) : [])).flat();
         return (
           <View key={id} style={{ flexDirection: "row", marginBottom: 3 }} wrap={false}>
-            <Text style={{ width: 22, fontFamily: FONT.sans, fontSize: 7.5, color: COLOR.ochre, fontWeight: 600 }}>{`(${i + 1})`}</Text>
+            <Text style={{ width: 22, fontFamily: FONT.sans, fontSize: 7.5, color: COLOR.signal, fontWeight: 600 }}>{`(${i + 1})`}</Text>
             <Text style={{ flex: 1, fontSize: 8.5, lineHeight: 1.45, color: COLOR.soft }}>{text}</Text>
           </View>
         );

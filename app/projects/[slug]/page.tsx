@@ -1,9 +1,13 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { getProjectBySlug, getProjects } from "@/lib/projects";
-import { Pill } from "@/components/primitives/pill";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { FIELDS, getProjectBySlug, getProjects, VERSIONS_AS_OF } from "@/lib/projects";
+import { VeridexDemo } from "@/components/veridex/veridex-demo";
+import { cn } from "@/lib/utils";
 import { ProjectCover } from "@/components/primitives/project-cover";
-import { ProjectContent } from "./content";
+import { ArticleNav } from "@/components/article/article-nav";
+import { MarkdownBody } from "@/components/writing/markdown-body";
+import { renderArticle } from "@/lib/markdown";
 import type { Metadata } from "next";
 import { OG_IMAGE, socialImages } from "@/lib/metadata";
 
@@ -23,17 +27,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   return {
     title: project.title,
-    description: project.subtitle,
+    description: project.summary,
     openGraph: {
       title: project.title,
-      description: project.subtitle,
+      description: project.summary,
       type: "article",
       images: socialImages,
     },
     twitter: {
       card: "summary_large_image",
       title: project.title,
-      description: project.subtitle,
+      description: project.summary,
       images: [OG_IMAGE.url],
     },
     alternates: {
@@ -48,90 +52,90 @@ export default async function ProjectPage({ params }: Props) {
 
   if (!project) notFound();
 
+  const { html, sections } = await renderArticle(project.content);
+
+  const links = [
+    { label: "Visit the site", href: project.links?.site },
+    { label: "GitHub", href: project.links?.github },
+    { label: "PyPI", href: project.links?.pypi },
+  ].filter((l): l is { label: string; href: string } => !!l.href);
+
+  const facts = [
+    { name: "Role", value: project.role },
+    { name: "With", value: project.collaborators?.join(", ") },
+    { name: "Field", value: FIELDS[project.field] },
+    { name: "Since", value: project.since ?? String(project.year) },
+    { name: "Version", value: project.version && `${project.version}, as of ${VERSIONS_AS_OF}` },
+    { name: "Built with", value: project.stack.join(", ") },
+  ].filter((f) => f.value);
+
+  const all = getProjects();
+  const next = all[(all.findIndex((p) => p.slug === slug) + 1) % all.length]!;
+
   return (
-    <article className="px-4 pt-32 pb-16 sm:px-6">
-      <div className="mx-auto max-w-[680px]">
-        {/* Back link */}
-        <Link
-          href="/projects"
-          className="mb-12 inline-block text-sm text-ink-faded transition-colors duration-200 hover:text-terracotta"
-        >
-          &larr; all projects
+    <article className="px-4 pt-28 pb-24 sm:px-6">
+      <div className="mx-auto max-w-[1240px]">
+        <Link href="/projects" className="inline-flex min-h-11 items-center font-medium link">
+          All projects
         </Link>
-
-        {/* Header */}
-        <header className="mb-12">
-          <div className="relative mb-8 aspect-16/10 overflow-hidden rounded-sm">
-            <ProjectCover
-              src={project.cover}
-              alt={`${project.title} screenshot`}
-              sizes="(min-width: 768px) 680px, 100vw"
-              priority
-              className="h-full w-full"
-            />
+        <header className="mt-4 grid gap-x-16 gap-y-6 lg:grid-cols-[1.35fr_1fr] lg:items-end">
+          <h1 className="text-[clamp(2.75rem,8vw,6rem)] leading-[0.95] font-light tracking-[-0.035em]">{project.title}</h1>
+          <div>
+            <p className="max-w-[40ch] text-xl leading-snug text-ink-soft">{project.subtitle}</p>
+            <div className="mt-5 flex flex-wrap gap-3">
+              {links.map((l, i) => (
+                <a
+                  key={l.label}
+                  href={l.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={cn("btn", i > 0 && "btn-quiet")}
+                >
+                  <span>{l.label}</span> <ArrowUpRight className="size-4" aria-hidden />
+                </a>
+              ))}
+            </div>
           </div>
-          <h1
-            className="font-display text-3xl font-normal tracking-tight sm:text-4xl"
-            style={{
-              fontVariationSettings: "'opsz' 72, 'SOFT' 60, 'WONK' 1",
-            }}
-          >
-            {project.title}
-          </h1>
-          <p className="mt-3 text-lg text-ink-soft">{project.subtitle}</p>
-
-          <div className="mt-6 flex flex-wrap items-center gap-3">
-            {project.stack.map((tech) => (
-              <Pill key={tech} variant="moss">
-                {tech}
-              </Pill>
-            ))}
-            <Pill>{project.year}</Pill>
-          </div>
-
-          {/* Links */}
-          <div className="mt-4 flex gap-4">
-            {project.links?.github && (
-              <a
-                href={project.links.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-sm text-terracotta transition-colors duration-200 hover:text-ink"
-              >
-                GitHub
-              </a>
-            )}
-            {project.links?.pypi && (
-              <a
-                href={project.links.pypi}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-sm text-terracotta transition-colors duration-200 hover:text-ink"
-              >
-                PyPI
-              </a>
-            )}
-            {project.links?.site && (
-              <a
-                href={project.links.site}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-sm text-terracotta transition-colors duration-200 hover:text-ink"
-              >
-                Live site
-              </a>
-            )}
-          </div>
-
-          {project.collaborators && project.collaborators.length > 0 && (
-            <p className="mt-4 text-xs text-ink-faded">
-              with {project.collaborators.join(", ")}
-            </p>
-          )}
         </header>
 
-        {/* MDX Content */}
-        <ProjectContent content={project.content} />
+        {slug === "veridex" ? (
+          <div className="mt-12">
+            <VeridexDemo />
+          </div>
+        ) : project.cover ? (
+          <ProjectCover
+            slug={project.slug}
+            title={project.title}
+            src={project.cover}
+            sizes="(min-width: 1240px) 1192px, 100vw"
+            eager
+            className="mt-12 aspect-16/10 rounded-md sm:aspect-16/9"
+          />
+        ) : null}
+
+        <div className="mt-14 lg:grid lg:grid-cols-[17rem_minmax(0,42rem)] lg:gap-x-16">
+          <div className="max-lg:contents">
+            <dl className="mb-12 grid content-start gap-5 sm:grid-cols-2 lg:grid-cols-1">
+              {facts.map((f) => (
+                <div key={f.name}>
+                  <dt className="text-sm text-ink-faded">{f.name}</dt>
+                  <dd>{f.value}</dd>
+                </div>
+              ))}
+            </dl>
+            {sections.length > 2 ? <ArticleNav sections={sections} articleId="project-body" /> : null}
+          </div>
+          <div id="project-body" className="min-w-0 max-lg:mt-8">
+            <MarkdownBody html={html} />
+          </div>
+        </div>
+
+        <Link href={`/projects/${next.slug}`} className="group/link mt-24 block border-t border-ink pt-6">
+          <span className="text-on-field-soft">Next project</span>
+          <span className="mt-1 flex items-center justify-between gap-4 text-3xl font-normal tracking-[-0.035em] sm:text-4xl">
+            <span className="min-w-0">{next.title}</span> <ArrowRight className="nudge-right size-9 shrink-0 text-signal" aria-hidden />
+          </span>
+        </Link>
       </div>
     </article>
   );

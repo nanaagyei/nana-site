@@ -1,16 +1,47 @@
 ---
 slug: "nkwapa"
 title: "Nkwapa"
-subtitle: "Offline-first EMR for hypertension and diabetes programs"
+subtitle: "One medical record for every clinic visit, even offline"
+summary: "The medical record and clinic workflow behind Akomapa Health's community screening days in Ghana. It keeps working when the Wi-Fi doesn't."
+field: "software"
 year: 2024
+version: "2.3.1"
 status: "active"
 role: "CTO & Co-founder"
-stack: ["React", "Node.js", "PostgreSQL"]
+stack: ["TypeScript", "Next.js", "NestJS", "PostgreSQL", "Prisma", "Redis", "Keycloak"]
 links:
-  site: "https://staging.nkwapa.app"
-cover: "/images/projects/nkwapa.png"
+  site: "https://nkwapa.app"
+cover: "/images/projects/nkwapa-cover.webp"
 featured: true
-order: 4
+order: 2
 ---
 
-Nkwapa is a contemporary EMR built for clinics managing hypertension and diabetes in field conditions. It covers structured encounters, prescriptions, role-based access, and sync that keeps working when the network does not. Built for the Akomapa Health Foundation, the architecture favors clinic-scoped records and an immutable audit trail so clinicians stay focused on outcomes, not infrastructure.
+## The problem
+
+On a screening day, patients walk between stations, volunteers share laptops, and the clinic Wi-Fi drops. The doctor at the end of the line still needs everything the earlier stations recorded.
+
+Nkwapa is built around that day. It focuses on hypertension, diabetes and other non-communicable diseases.
+
+## What I built
+
+All of it. I'm Nkwapa's only engineer, so I designed and built every layer: infrastructure and deployment, the database, the API, the web app, messaging, background jobs and queues on Redis, and the integrations for sign-in, email and SMS.
+
+## How it works
+
+**Stations.** A visit moves through registration, blood pressure, glucose, body measurements, eye checks and counselling. A live board shows who is waiting and for how long.
+
+**One record.** Each station's readings land in the same chart, along with guided interviews, medication, prescriptions and signed notes. The next visit starts from that history.
+
+**Offline first.** Work recorded without a connection waits in an outbox on the device and syncs when the network returns.
+
+**After the visit.** Doctors set follow-up, reminders go out by SMS and email, and patients see their own readings and appointments in a portal.
+
+## Keeping records separate
+
+Access is enforced in three layers: identity in Keycloak, permission guards in the API, and row-level security in PostgreSQL. If the first two miss something, the database still won't return another clinic's patients.
+
+Research exports are de-identified, limited to patients who consented, and need approval.
+
+## Under the hood
+
+A TypeScript monorepo: a Next.js web app with an IndexedDB offline store, a NestJS API, background jobs for reminders and exports, and a WebSocket gateway for staff chat.

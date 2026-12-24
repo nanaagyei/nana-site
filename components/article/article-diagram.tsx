@@ -24,18 +24,18 @@ export function ArticleDiagram({
   return (
     <figure
       className={cn(
-        "my-8 rounded-[4px] border border-paper-edge bg-paper-deep/50",
+        "my-8 rounded-[4px] border border-line bg-sunk/50",
         className,
       )}
     >
-      <figcaption className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-paper-edge px-4 py-3">
-        <span className="font-mono text-xs text-ink-faded">{label}</span>
+      <figcaption className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-line px-4 py-3">
+        <span className="text-xs text-ink-faded">{label}</span>
         <span className="text-sm text-ink">{title}</span>
       </figcaption>
       <p className="sr-only">{description}</p>
       {isPrinting() ? null : <div className="p-4 sm:p-6">{children}</div>}
       {caption ? (
-        <div className="border-t border-paper-edge px-4 py-3 text-sm leading-relaxed text-ink-faded">
+        <div className="border-t border-line px-4 py-3 text-sm leading-relaxed text-ink-faded">
           {caption}
         </div>
       ) : null}

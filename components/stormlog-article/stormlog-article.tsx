@@ -30,20 +30,19 @@ export function StormlogArticle({
       <div className="mx-auto max-w-[980px]">
         <Link
           href="/writing"
-          className="mb-12 inline-block text-sm text-ink-faded transition-colors duration-200 hover:text-terracotta"
+          className="mb-6 inline-flex min-h-11 items-center font-medium link"
         >
-          &larr; all posts
+          All posts
         </Link>
 
         <header className="mb-10 max-w-[720px] lg:ml-[calc(180px+3.5rem)]">
           <h1
-            className="font-display text-3xl font-normal tracking-tight text-balance sm:text-4xl"
-            style={{ fontVariationSettings: "'opsz' 72, 'SOFT' 60, 'WONK' 1" }}
+            className="text-[clamp(2.25rem,6vw,3.75rem)] leading-[1.02] font-light tracking-[-0.035em]"
           >
             {ARTICLE_TITLE}
           </h1>
           <p className="mt-4 text-lg leading-snug text-ink-soft">{ARTICLE_SUBTITLE}</p>
-          <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-xs text-ink-faded">
+          <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-ink-faded">
             <span>Prince Agyei Tuffour</span>
             <time dateTime={date}>{formatDateFull(date)}</time>
             <span>{readingTime}</span>

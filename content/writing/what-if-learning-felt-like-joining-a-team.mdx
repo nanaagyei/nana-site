@@ -26,7 +26,7 @@ In short, I want the experience to feel less like another programming course and
 That thought turned into an open source project I've started building, called **noetherkin**: an agent-agnostic apprenticeship protocol and CLI for learning software engineering by working inside real codebases. It's public now, released under Apache 2.0, currently at v0.2.0.
 
 <figure>
-  <img src="/noetherkin-images/noetherkin.png" alt="Overview of NoetherKin: a learner at the center, an AI engineering team on one side, and real open source projects on the other, with a step-by-step learner journey underneath." />
+  <img src="/noetherkin-images/noetherkin.png" alt="Overview of Noetherkin: a learner at the center, an AI engineering team on one side, and real open source projects on the other, with a step-by-step learner journey underneath." />
   <figcaption>A simulated engineering team around you, working inside a real open source project.</figcaption>
 </figure>
 
@@ -41,7 +41,7 @@ Your first real task probably isn't "build a new application." It's more likely 
 Those are very different learning experiences from following a tutorial, and they exercise a different set of muscles: navigating an unfamiliar codebase, debugging, reading documentation, understanding architecture, writing meaningful tests, reasoning about performance, explaining tradeoffs, and changing systems you didn't build. Those are exactly the skills I want to practice on purpose instead of picking up by accident.
 
 <figure>
-  <img src="/noetherkin-images/tutorial-vs-apprenticeship.png" alt="Side-by-side comparison of tutorial learning (watch, copy, finish, forget) and NoetherKin learning (explore, investigate, build, review, contribute)." />
+  <img src="/noetherkin-images/tutorial-vs-apprenticeship.png" alt="Side-by-side comparison of tutorial learning (watch, copy, finish, forget) and Noetherkin learning (explore, investigate, build, review, contribute)." />
   <figcaption>Courses start from a blank file. The apprenticeship starts from a codebase you did not write.</figcaption>
 </figure>
 
@@ -90,7 +90,7 @@ The point is that learning happens through repeated cycles of real engineering w
 The whole thing is built around a simple idea: different AI skills play different roles in an engineering organization. That idea now ships as 21 separate, installable [Agent Skills](https://agentskills.io/specification), because once I actually built the thing, task assignment, teaching, code review, design review, debugging, incident response, performance review, and promotion review all turned out to need their own contracts, not just their own persona. They install into Claude Code or Codex with one command, and a trusted local CLI, not the chat session, is what actually owns and publishes any of it.
 
 <figure>
-  <img src="/noetherkin-images/team-roles.png" alt="Diagram of NoetherKin engineering team roles around the learner: manager, team lead, peer engineer, teaching mentor, and user agent." />
+  <img src="/noetherkin-images/team-roles.png" alt="Diagram of Noetherkin engineering team roles around the learner: manager, team lead, peer engineer, teaching mentor, and user agent." />
   <figcaption>Manager, team lead, peer, teacher, and user agent, each with a different job.</figcaption>
 </figure>
 
@@ -210,7 +210,7 @@ That's a fair question. I could open any chatbot and say "pretend to be my engin
 noetherkin tries to fix that by giving each role an explicit contract. A manager has specific responsibilities that differ from a team lead's, which differ from a peer engineer's permissions. Reviews draw on the same evidence. Competencies use shared definitions. Progression follows one shared rubric. Every role operates against the same underlying record instead of improvising its own version of the company every time you open a new conversation.
 
 <figure>
-  <img src="/noetherkin-images/chatgpt-comparison.png" alt="Comparison of a single chat conversation that forgets context versus NoetherKin's shared state, contracts, evidence, and consistent roles." />
+  <img src="/noetherkin-images/chatgpt-comparison.png" alt="Comparison of a single chat conversation that forgets context versus Noetherkin's shared state, contracts, evidence, and consistent roles." />
   <figcaption>Shared contracts and a persistent record, instead of a new company every conversation.</figcaption>
 </figure>
 
@@ -219,7 +219,7 @@ noetherkin tries to fix that by giving each role an explicit contract. A manager
 Portability matters to me too. I don't want this to only work inside one specific AI coding product. The underlying design uses plain, portable building blocks: Markdown, YAML, JSON, versioned schemas, and open agent instructions, so the core doesn't care whether you're using Codex or Claude Code today, or something else tomorrow. That's no longer just intent: `noetherkin skills install` installs the same 21 skill bundles into `~/.claude/skills` and `~/.agents/skills`, and generic, Codex, and Claude Code capability adapters project the same portable capability, like onboarding, into each host's own invocation surface, `/onboarding` in one, `$onboarding` in the other. Either way, the underlying behavior stays the same, and anything that actually changes your record still has to go through the CLI and a confirmation you type yourself.
 
 <figure>
-  <img src="/noetherkin-images/agent-agnostic.png" alt="Three-layer diagram of NoetherKin core, portable skills and contracts, and adapters for coding agents such as Claude, Cursor, and Gemini." />
+  <img src="/noetherkin-images/agent-agnostic.png" alt="Three-layer diagram of Noetherkin core, portable skills and contracts, and adapters for coding agents such as Claude, Cursor, and Gemini." />
   <figcaption>Markdown, YAML, JSON, and role contracts. The coding tool is an adapter.</figcaption>
 </figure>
 
@@ -228,7 +228,7 @@ Portability matters to me too. I don't want this to only work inside one specifi
 The first version is scoped to my own goals, but there's a bigger version of this I keep thinking about. Instead of one fixed curriculum, noetherkin could eventually support entirely different engineering tracks: backend engineer, ML engineer, platform engineer, SRE, infrastructure engineer, GPU engineer, security engineer, data engineer, research engineer. Each would define its own relevant competencies, recommended projects, expectations, and progression path, while the core simulator underneath stays the same.
 
 <figure>
-  <img src="/noetherkin-images/future-career.png" alt="Future simulation ecosystem with tracks for backend, ML, SRE, GPU, security, and data engineering around a shared NoetherKin core." />
+  <img src="/noetherkin-images/future-career.png" alt="Future simulation ecosystem with tracks for backend, ML, SRE, GPU, security, and data engineering around a shared Noetherkin core." />
   <figcaption>The same simulator underneath, with different tracks for different kinds of engineering.</figcaption>
 </figure>
 
