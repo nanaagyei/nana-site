@@ -1,14 +1,15 @@
 "use client";
 
-import { useSyncExternalStore, type ReactNode } from "react";
+import { useEffect, useRef, useSyncExternalStore, ViewTransition } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
+import { ProjectPicture } from "@/components/day/project-picture";
 import { useReducedMotion } from "@/lib/hooks/use-reduced-motion";
 import { EASE_OUT, SPRING_LAYOUT } from "@/lib/ease";
 import { cn } from "@/lib/utils";
 
-type Item = { slug: string; title: string; summary: string; field: string; cover: ReactNode | null };
+type Item = { slug: string; title: string; summary: string; field: string; cover: string | null };
 
 const FILTERS = [
   { id: "all", label: "Everything" },
@@ -35,6 +36,17 @@ export function ProjectIndex({ projects }: { projects: Item[] }) {
   const pictured = shown.filter((p) => p.cover);
   const plain = shown.filter((p) => !p.cover);
 
+  // Each picture arrives as characters and turns into the real thing once it is properly on screen.
+  const list = useRef<HTMLUListElement>(null);
+  const names = pictured.map((p) => p.slug).join();
+  useEffect(() => {
+    const el = list.current;
+    if (!el) return;
+    const seen = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) e.target.setAttribute("data-on", ""); }), { rootMargin: "-30% 0px -30% 0px" });
+    el.querySelectorAll(".panel").forEach((c) => seen.observe(c));
+    return () => seen.disconnect();
+  }, [names]);
+
   return (
     <>
       <div className="mt-8 flex flex-wrap gap-x-8" role="group" aria-label="Filter by field">
@@ -53,7 +65,7 @@ export function ProjectIndex({ projects }: { projects: Item[] }) {
       <p className="sr-only" role="status">
         {shown.length} projects
       </p>
-      <ul className="mt-12 grid gap-x-10 gap-y-16 md:grid-cols-2">
+      <ul ref={list} className="mt-10 grid gap-x-3 gap-y-14 md:grid-cols-12">
         <AnimatePresence mode="popLayout" initial={false}>
           {pictured.map((p, i) => (
             <motion.li
@@ -63,19 +75,18 @@ export function ProjectIndex({ projects }: { projects: Item[] }) {
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, transition: { duration: 0.12 } }}
               transition={{ layout: SPRING_LAYOUT, duration: 0.3, ease: EASE_OUT }}
-              className={cn("group relative", filter === "all" && i === 0 && "md:col-span-2 md:grid md:grid-cols-[1.5fr_1fr] md:items-center md:gap-12")}
+              className={i === 0 ? "md:col-span-12" : [7, 5, 5, 7][(i - 1) % 4] === 7 ? "md:col-span-7" : "md:col-span-5"}
             >
-              <div className="overflow-hidden rounded-md">
-                <div className="transition-transform duration-400 ease-out-expo motion-safe:group-hover:scale-[1.03]">{p.cover}</div>
-              </div>
-              <div>
-                <h2 className="mt-5 text-3xl font-light tracking-[-0.025em]">
-                  <Link href={`/projects/${p.slug}`} className="group-hover:underline group-hover:decoration-signal group-hover:decoration-2 group-hover:underline-offset-4 after:absolute after:inset-0">
-                    {p.title}
-                  </Link>
-                </h2>
-                <p className="mt-2 max-w-[48ch] text-ink-soft">{p.summary}</p>
-              </div>
+              <Link href={`/projects/${p.slug}`} className="group block">
+                {/* The name sits under the picture: most of the pictures have words of their own. */}
+                <span className={cn("panel relative block h-60 overflow-hidden rounded-2xl", i === 0 ? "md:h-[min(68svh,38rem)]" : "md:h-[24rem]")}>
+                  <ViewTransition name={`cover-${p.slug}`} share="morph" default="none">
+                    <span className="absolute inset-0 block"><ProjectPicture src={p.cover!} bare /></span>
+                  </ViewTransition>
+                </span>
+                <h2 className={cn("mt-5 font-display leading-none font-light tracking-[-0.04em] decoration-signal decoration-2 underline-offset-8 group-hover:underline", i === 0 ? "text-[clamp(3.2rem,8vw,7rem)]" : "text-[2.75rem]")}>{p.title}</h2>
+                <span className="mt-3 block max-w-[48ch] leading-snug text-ink-soft">{p.summary}</span>
+              </Link>
             </motion.li>
           ))}
         </AnimatePresence>

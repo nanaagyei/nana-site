@@ -15,13 +15,13 @@
 - **Framework:** Next.js 16 (App Router, Turbopack)
 - **Styling:** Tailwind CSS v4, tokens in `app/globals.css`
 - **Typography:** Mona Sans; JetBrains Mono for code
-- **Animation:** Motion, CSS and View Transitions; interactive components from [beUI](https://beui.dev) and [React Bits](https://reactbits.dev)
+- **Animation:** Motion, CSS and View Transitions; interactive components from [beUI](https://beui.dev)
 - **Content:** MDX with gray-matter frontmatter, unified markdown rendering
 - **Validation:** Zod v4 for content schemas
 
 ## Design
 
-A living contour map sets the colours and shapes of the site. See `DESIGN.md` for the system and `PRODUCT.md` for who it serves.
+The homepage is one day, from morning to the next sunrise, under a sky drawn in type characters. See `DESIGN.md` for the system and `PRODUCT.md` for who it serves.
 
 ## Running locally
 

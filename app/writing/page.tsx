@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Sky } from "@/components/day/sky";
 import { PostList } from "@/components/writing/post-list";
 import { formatDate } from "@/lib/utils";
 import { getPosts } from "@/lib/writing";
@@ -12,13 +13,16 @@ export default function WritingIndex() {
   const posts = getPosts();
 
   return (
-    <div className="px-4 pt-32 pb-24 sm:px-6">
-      <div className="mx-auto max-w-[1000px]">
-        <h1 className="mb-10 text-[clamp(3rem,8vw,6rem)] leading-[0.95] font-light tracking-[-0.035em]">Writing</h1>
+    <div className="day relative isolate min-h-svh px-4 pt-32 pb-28 sm:px-8">
+      <Sky sun={false} />
+      <i data-hour="0" className="absolute top-0" />
+      <h1 className="mb-14 font-display text-[clamp(5rem,22vw,20rem)] leading-[0.8] font-light tracking-[-0.055em]">Writing</h1>
+      <div className="lg:ml-[24%]">
         {posts.length === 0 ? (
           <p className="text-ink-soft">No posts yet. Check back soon.</p>
         ) : (
           <PostList
+            large
             posts={posts.map((p) => ({
               slug: p.slug,
               title: p.title,
