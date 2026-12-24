@@ -37,5 +37,5 @@ export const BOOKS: ShelfBook[] = [
 export const NOW = {
   updated: "December 2026",
   building: ["veridex", "stormlog", "nkwapa", "akomapa-academy"],
-  offline: ["Soccer, tennis, ping pong and pickleball", "Learning the bass guitar", "Chess"],
+  offline: ["Working from coffee shops", "Picking the camera back up", "Jazz", "Soccer, tennis, ping pong and pickleball", "Learning the bass guitar", "Chess"],
 } as const;

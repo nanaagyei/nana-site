@@ -27,8 +27,6 @@ export function PdfLink({ slug, title }: Props) {
 
 /** The fuller invitation that closes an article, before the "keep reading" list. */
 export function PdfCard({ slug, title }: Props) {
-  const descId = `pdf-desc-${slug}`;
-
   return (
     <aside
       aria-labelledby={`pdf-title-${slug}`}
@@ -42,16 +40,12 @@ export function PdfCard({ slug, title }: Props) {
           >
             Take this one with you
           </h2>
-          <p id={descId} className="mt-2 max-w-prose text-sm leading-relaxed text-ink-soft">
-            A PDF typeset for paper, with every link listed at the end.
-          </p>
         </div>
 
         <a
           href={hrefFor(slug)}
           download={fileFor(slug)}
           type="application/pdf"
-          aria-describedby={descId}
           className="group btn shrink-0"
         >
           <FileDown

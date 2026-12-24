@@ -5,7 +5,7 @@ export const OG_IMAGE = {
   url: "/images/screen-meta.png",
   width: 2400,
   height: 1260,
-  alt: `${SITE.name}, over a contour map`,
+  alt: `${SITE.name}, in front of an orange sun`,
 } as const;
 
 export const socialImages = [OG_IMAGE];

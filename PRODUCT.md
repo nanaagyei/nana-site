@@ -24,7 +24,7 @@ Statically generated Next.js site. Projects and posts are MDX files; profile, bo
 
 - Contact form sends through Web3Forms, with validation, a honeypot and a client-side rate limit.
 - Light and dark themes.
-- The homepage states interests, not a job title. The current job title appears under Experience.
+- The homepage states interests, not a job title. The current job title appears under "Where I've worked", which opens from the homepage.
 - Gatewise has been taken down and must not appear.
 
 ## Brand Commitments

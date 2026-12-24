@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* `dark:` follows the visitor's choice on this site, not the system setting. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 /* Paper and ink, with one loud colour. Signal is the only hue; it marks what is chosen, pressed or under the pointer. */
 :root {
   --ground:     #fcfcfb;
@@ -17,29 +20,7 @@
   --iris:       #4a50b0;
   --danger:     #b3261e;
 
-  /* Full-width regions: hero, about, contact. */
-  --field:      var(--ground);
-  --field-sunk: var(--sunk);
-  --field-line: var(--line);
-  --on-field:   var(--ink);
-  --on-field-soft: var(--ink-soft);
-  --field-iris: var(--iris);
-
   --selection:  rgb(255 90 31 / 0.3);
-
-  /* Names the beUI components read. */
-  --background: var(--ground);
-  --foreground: var(--ink);
-  --card: var(--ground);
-  --card-foreground: var(--ink);
-  --muted: var(--sunk);
-  --muted-foreground: var(--ink-faded);
-  --primary: var(--accent);
-  --primary-foreground: var(--on-accent);
-  --border: var(--line);
-  --border-strong: var(--line);
-  --ring: var(--accent);
-  --success: var(--accent);
 }
 
 .dark {
@@ -56,6 +37,46 @@
   --signal:     #ff6a33;
   --iris:       #aab3f7;
   --danger:     #f29489;
+}
+
+/* Always daylight, whatever the theme: the sunrise at the end of the homepage. */
+.dawn {
+  --ground:     #fff1e6;
+  --sunk:       rgb(255 255 255 / 0.35);
+  --line:       rgb(22 22 21 / 0.25);
+  --ink:        #161615;
+  --ink-soft:   #2c1c14;
+  --ink-faded:  #3d271b;
+  --accent:     #161615;
+  --on-accent:  #fff1e6;
+  --signal:     #161615;
+  --on-signal:  #fff1e6;
+  color: var(--ink);
+}
+
+/* Names derived from the tokens. Repeated on .dark and .dawn so that one section can carry its own light. */
+:root, .dark, .dawn {
+  /* Full-width regions: hero, about, contact. */
+  --field:      var(--ground);
+  --field-sunk: var(--sunk);
+  --field-line: var(--line);
+  --on-field:   var(--ink);
+  --on-field-soft: var(--ink-soft);
+  --field-iris: var(--iris);
+
+  /* Names the beUI components read. */
+  --background: var(--ground);
+  --foreground: var(--ink);
+  --card: var(--ground);
+  --card-foreground: var(--ink);
+  --muted: var(--sunk);
+  --muted-foreground: var(--ink-faded);
+  --primary: var(--accent);
+  --primary-foreground: var(--on-accent);
+  --border: var(--line);
+  --border-strong: var(--line);
+  --ring: var(--accent);
+  --success: var(--accent);
 }
 
 @theme inline {
@@ -117,7 +138,8 @@
 }
 
 /* ─── Base ─── */
-:root { color-scheme: light; }
+/* `only`: the browser may not darken the light theme by itself. See `viewport` in layout.tsx. */
+:root { color-scheme: only light; }
 .dark { color-scheme: dark; }
 
 ::selection {
@@ -695,7 +717,6 @@ code, pre {
 .btn:has(> svg:first-child) { padding-left: calc(1.5rem - 2px); }
 .btn:has(> svg:last-child) { padding-right: calc(1.5rem - 2px); }
 .btn-quiet { background: var(--sunk); color: var(--ink); }
-.btn-field { background: var(--sunk); color: var(--ink); }
 .font-display { font-stretch: 90%; }
 
 /* Links in running interface text: ink, with a line that warms up. */
@@ -738,17 +759,6 @@ code, pre {
 .choice[aria-pressed="true"]::after, .choice[aria-current]::after { transform: scaleX(1); }
 .on-field .choice, .on-field .choice:hover, .on-field .choice[aria-current] { color: inherit; }
 
-/* Disclosure rows open to their natural height. */
-.fold { interpolate-size: allow-keywords; }
-.fold::details-content {
-  height: 0;
-  overflow: clip;
-  transition: height 280ms var(--ease-out-expo), content-visibility 280ms allow-discrete;
-}
-.fold[open]::details-content { height: auto; }
-.fold summary { list-style: none; cursor: pointer; }
-.fold summary::-webkit-details-marker { display: none; }
-
 @media (prefers-reduced-motion: no-preference) {
   .press:active, .btn:active, .note-button:active { transform: scale(0.97); }
 
@@ -759,16 +769,8 @@ code, pre {
     .group\/link:hover .nudge-up { transform: translate(2px, -2px); }
   }
 
-  /* Texts reveal, after transitions.dev. */
-  .hero-stagger > * { animation: texts-reveal 700ms cubic-bezier(0.22, 1, 0.36, 1) both; }
-  .hero-stagger > :nth-child(2) { animation-delay: 80ms; }
-  .hero-stagger > :nth-child(3) { animation-delay: 160ms; }
-
   /* Error state shake, after transitions.dev. */
   .error-shake { animation: error-shake 320ms ease-out; }
-}
-@keyframes texts-reveal {
-  from { opacity: 0; transform: translateY(14px); filter: blur(4px); }
 }
 @keyframes error-shake {
   25% { transform: translateX(-6px); }
@@ -828,3 +830,87 @@ main > section { scroll-margin-top: -1.5rem; }
 }
 .note[data-open] > form { opacity: 1; transition: opacity 200ms 100ms; }
 .note :focus-visible { outline-color: var(--signal); }
+
+/* A scrubber laid over a chart: the chart draws the playhead, so the native track and thumb disappear. */
+.scrub { appearance: none; background: none; touch-action: pan-y; }
+.scrub::-webkit-slider-thumb { appearance: none; width: 1px; height: 20rem; opacity: 0; }
+.scrub::-moz-range-thumb { width: 1px; height: 20rem; border: 0; opacity: 0; }
+.scrub::-moz-range-track { background: none; }
+
+/* The sun lands in the logo (day/sky.tsx). While it is out in the sky, the logo waits without its dot. */
+[data-mark-dot] { transition: opacity 120ms; }
+html[data-sun="out"] [data-mark-dot] { opacity: 0; transition-duration: 0ms; }
+@keyframes mark-land { 35% { transform: scale(1.14); } }
+@media (prefers-reduced-motion: no-preference) {
+  html[data-sun="home"] .mark { animation: mark-land 420ms var(--ease-out-expo); }
+}
+
+/* After dark, a reading lamp over the shelf. --lamp is the open book's centre. */
+.dark .lamp-row::before {
+  content: "";
+  position: absolute;
+  inset: -5rem 0 -3rem;
+  background: radial-gradient(24rem 17rem at var(--lamp, 50%) 52%, rgb(255 176 104 / 0.2), rgb(255 150 80 / 0.07) 55%, transparent);
+  pointer-events: none;
+  transition: opacity 400ms;
+}
+.dark .lamp-row[data-lit="off"]::before { opacity: 0; }
+.dark .lamp-books { mask-image: radial-gradient(25rem 22rem at var(--lamp, 50%) 50%, #000 40%, rgb(0 0 0 / 0.5)); }
+.dark .lamp-row[data-lit="off"] .lamp-books { mask-image: linear-gradient(rgb(0 0 0 / 0.6), rgb(0 0 0 / 0.6)); }
+.dark .lamp-plank { position: relative; background: radial-gradient(22rem 3rem at var(--lamp, 50%) 0, #9a7556, var(--line)); }
+
+/* ─── Homepage: day to night ─── */
+.sun-dot { background: #ff5a1f; }
+.dark .sun-dot { background: #b8431a; }
+/* Until the sky is drawn, or where WebGL is missing, each part of the day carries a plain ground of its own. */
+html:not([data-sky]) .day > .dark { background: #111110; }
+html:not([data-sky]) .day > [data-chapter="Sunrise"] { background: linear-gradient(#111110, #ffb185); }
+html:not([data-sky]) .day > .dawn { background: linear-gradient(#ffb185, #ff5a1f); }
+[data-wordmark] { transition: opacity 80ms; }
+html[data-word="out"] [data-wordmark] { opacity: 0; }
+
+/* A panel is typed out until it is the one in focus; then the picture sweeps in over the characters. */
+.panel-picture { clip-path: inset(0 100% 0 0); transition: clip-path 260ms var(--ease-out-expo); }
+.panel[data-on] .panel-picture, .panel:focus-visible .panel-picture { clip-path: inset(0); transition: clip-path 800ms var(--ease-out-expo) 120ms; }
+@media (hover: hover) and (pointer: fine) {
+  .panel:hover .panel-live { clip-path: inset(0); transition: clip-path 700ms var(--ease-out-expo); }
+}
+.panel { box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1); }
+.panel:focus-visible { outline: 3px solid #ff6a33; outline-offset: 3px; }
+
+/* Panel to sheet and back. */
+html[data-sheet] header { view-transition-name: none !important; }
+html[data-sheet]::view-transition-old(root) { animation: none; }
+html[data-sheet]::view-transition-new(root) { animation: sheet-dim 300ms ease both; }
+@keyframes sheet-dim { from { opacity: 0; } }
+html[data-sheet=""] .sheet { view-transition-name: sheet; }
+html[data-sheet="back"]:not(:active-view-transition) .sheet { view-transition-name: sheet; }
+::view-transition-group(sheet) { z-index: 20; animation-duration: 520ms; animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1); }
+html[data-sheet="back"]::view-transition-group(sheet) { animation-duration: 360ms; }
+::view-transition-image-pair(sheet) { overflow: clip; border-radius: 1rem; }
+::view-transition-old(sheet), ::view-transition-new(sheet) { width: 100%; height: 100%; object-fit: cover; object-position: top; animation-duration: 320ms; }
+
+/* The navigation island. */
+.menu-link { display: block; width: 100%; cursor: pointer; padding: 0.3rem 0; text-align: left; font-stretch: 90%; font-size: 2.75rem; line-height: 1.15; font-weight: 300; letter-spacing: -0.04em; transition: color 160ms, transform 260ms var(--ease-out-expo); }
+.menu-link[aria-current] { color: #ff8a5c; }
+@media (hover: hover) and (pointer: fine) {
+  .menu-link:hover { color: #ff8a5c; transform: translateX(0.4rem); }
+}
+.on-island button:hover { background: rgb(255 255 255 / 0.1); }
+header nav :focus-visible { outline-color: #ff6a33; }
+
+/* The footer is the bottom of the sunrise. */
+body:has(.day-whole) footer { background: #ff5a1f; color: #161615; }
+html[data-sky] body:has(.day-whole) footer { background: none; }
+/* With transitions cut to a sliver, an inherited colour still arrives one nested element at a time. The bar changes at once instead. */
+@media (prefers-reduced-motion: reduce) {
+  header nav, header nav * { transition: none !important; }
+}
+
+html[data-pulling] { user-select: none; -webkit-user-select: none; cursor: grabbing; }
+
+/* Pages that keep one hour. The footer of a night page stays in the night. */
+body:has(.day-night) { background: #111110; }
+body:has(.day-night) footer { background: #0b0a09; color: #eeeeeb; }
+
+body:has(.day-night) .note-button { background: #eeeeeb; color: #111110; }

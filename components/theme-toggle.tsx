@@ -1,19 +1,20 @@
 "use client";
 
-import { useCallback, useEffect, useSyncExternalStore, type MouseEvent } from "react";
+import { useCallback, useSyncExternalStore, type MouseEvent } from "react";
 import { inkFrames } from "@/lib/ink";
 
 type Theme = "light" | "dark";
 
+/** Browser chrome colour. Matches --ground in globals.css. */
+const THEME_COLOR: Record<Theme, string> = { light: "#fcfcfb", dark: "#111110" };
+
 const STORAGE_KEY = "theme";
 const INK_MS = 1800;
 
-function getSnapshot(): Theme {
-  const stored = localStorage.getItem(STORAGE_KEY) as Theme | null;
-  if (stored === "dark" || stored === "light") return stored;
-  return window.matchMedia("(prefers-color-scheme: dark)").matches
-    ? "dark"
-    : "light";
+// Light unless the visitor has chosen dark here; the system setting is ignored on purpose.
+// The page itself holds the answer (a script in the layout sets it before the first paint), so this also works where storage is blocked.
+export function getTheme(): Theme {
+  return document.documentElement.classList.contains("dark") ? "dark" : "light";
 }
 
 function getServerSnapshot(): Theme {
@@ -21,31 +22,34 @@ function getServerSnapshot(): Theme {
 }
 
 function subscribe(callback: () => void): () => void {
-  window.addEventListener("storage", callback);
-  const mq = window.matchMedia("(prefers-color-scheme: dark)");
-  mq.addEventListener("change", callback);
-  return () => {
-    window.removeEventListener("storage", callback);
-    mq.removeEventListener("change", callback);
+  // Another tab changed it: follow.
+  const onStorage = (e: StorageEvent) => {
+    if (e.key === STORAGE_KEY && e.newValue) document.documentElement.classList.toggle("dark", e.newValue === "dark");
+    callback();
   };
+  window.addEventListener("storage", onStorage);
+  return () => window.removeEventListener("storage", onStorage);
+}
+
+/** Changes the theme at once, with no transition. */
+export function setTheme(next: Theme) {
+  try {
+    localStorage.setItem(STORAGE_KEY, next);
+  } catch {
+    // Storage is blocked: the choice lasts until the page is reloaded.
+  }
+  document.documentElement.classList.toggle("dark", next === "dark");
+  window.dispatchEvent(new StorageEvent("storage", { key: STORAGE_KEY }));
 }
 
 export function ThemeToggle() {
-  const theme = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
-
-  useEffect(() => {
-    document.documentElement.classList.toggle("dark", theme === "dark");
-  }, [theme]);
+  const theme = useSyncExternalStore(subscribe, getTheme, getServerSnapshot);
 
   const toggle = useCallback(
     (e: MouseEvent<HTMLButtonElement>) => {
       const next: Theme = theme === "light" ? "dark" : "light";
       const root = document.documentElement;
-      const apply = () => {
-        localStorage.setItem(STORAGE_KEY, next);
-        root.classList.toggle("dark", next === "dark");
-        window.dispatchEvent(new StorageEvent("storage", { key: STORAGE_KEY }));
-      };
+      const apply = () => setTheme(next);
       if (!document.startViewTransition || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         apply();
         return;
@@ -79,20 +83,24 @@ export function ThemeToggle() {
   );
 
   return (
-    <button
-      type="button"
-      onClick={toggle}
-      className="flex size-11 items-center justify-center rounded-full"
-      aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
-    >
-      <svg viewBox="0 0 24 24" className="size-5" aria-hidden="true">
-        <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" strokeWidth="2" />
-        <path
-          d="M12 3a9 9 0 0 1 0 18z"
-          fill="currentColor"
-          className="origin-center transition-transform duration-300 ease-out-expo dark:rotate-180"
-        />
-      </svg>
-    </button>
+    <>
+      {/* React lifts this into <head>. Kept here, not in the viewport export, so it follows the toggle. */}
+      <meta name="theme-color" content={THEME_COLOR[theme]} />
+      <button
+        type="button"
+        onClick={toggle}
+        className="flex size-11 items-center justify-center rounded-full"
+        aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
+      >
+        <svg viewBox="0 0 24 24" className="size-5" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" strokeWidth="2" />
+          <path
+            d="M12 3a9 9 0 0 1 0 18z"
+            fill="currentColor"
+            className="origin-center transition-transform duration-300 ease-out-expo dark:rotate-180"
+          />
+        </svg>
+      </button>
+    </>
   );
 }

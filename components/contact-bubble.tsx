@@ -58,6 +58,8 @@ export function ContactOpener() {
 }
 
 export function ContactBubble() {
+  // The homepage already offers contact in the menu, the hero and the last section.
+  const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const [formState, setFormState] = useState<FormState>("idle");
   const [statusMessage, setStatusMessage] = useState("");
@@ -235,7 +237,7 @@ export function ContactBubble() {
     <>
       <div
         className={cn(
-          "fixed inset-0 z-40 bg-ink/30 transition-opacity duration-300 sm:hidden",
+          "fixed inset-0 z-40 bg-[#0b0a09]/35 transition-opacity duration-300",
           !isOpen && "pointer-events-none opacity-0",
         )}
         onClick={() => setIsOpen(false)}
@@ -247,7 +249,7 @@ export function ContactBubble() {
         ref={buttonRef}
         type="button"
         onClick={() => setIsOpen(true)}
-        className={cn("note-button fixed right-4 bottom-4 z-50 sm:right-6 sm:bottom-6", (tucked || isOpen) && "invisible opacity-0")}
+        className={cn("note-button max-sm:hidden fixed right-4 bottom-4 z-50 sm:right-6 sm:bottom-6", (tucked || isOpen || pathname === "/") && "invisible opacity-0")}
         aria-expanded={isOpen}
         aria-controls="contact-panel"
       >
